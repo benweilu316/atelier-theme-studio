@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alma 清透名画主题 · 16 套高清晰美学方案</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --page-bg: #0b0d12;
+    --surface: #12151d;
+    --surface-hover: #171b26;
+    --line: rgba(255, 255, 255, 0.075);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --ink: #f1f4fa;
+    --ink-2: #9aa3b5;
+    --ink-3: #646d80;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Cascadia Mono", monospace;
+    --sans: "PingFang SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 48px 24px 104px;
+  }
+
+  header { margin-bottom: 42px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 10px;
+  }
+  header h1 {
+    margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
+  }
+  header p {
+    margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--ink-2); max-width: 780px;
+  }
+
+  section { margin-bottom: 54px; }
+  section:last-of-type { margin-bottom: 0; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 12px;
+    padding-bottom: 14px; margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .sec-head .sec-sub { font-size: 12px; color: var(--ink-3); }
+  .sec-head .sec-count { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+  /* 4 columns x 2 rows = balanced 8 cards per group */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 288px);
+    justify-content: space-between;
+    gap: 24px 20px;
+  }
+  @media (max-width: 1240px) {
+    .grid { grid-template-columns: repeat(3, 288px); justify-content: center; }
+  }
+  @media (max-width: 940px) {
+    .grid { grid-template-columns: repeat(2, 288px); justify-content: center; }
+  }
+  @media (max-width: 630px) {
+    .grid { grid-template-columns: 288px; justify-content: center; }
+  }
+
+  .card {
+    width: 288px;
+    padding: 14px 14px 15px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    position: relative;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    user-select: none;
+  }
+  .card:hover {
+    background: var(--surface-hover);
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+  .card.picked {
+    border-color: rgba(241, 244, 250, 0.48);
+    background: #1a1f2b;
+  }
+
+  .pick-badge {
+    position: absolute; top: 20px; right: 20px; z-index: 4;
+    padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 600;
+    background: rgba(11, 13, 18, 0.86); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.24); backdrop-filter: blur(6px);
+    opacity: 0; transform: scale(0.92); transition: opacity 0.15s ease, transform 0.15s ease;
+    pointer-events: none;
+  }
+  .card.picked .pick-badge { opacity: 1; transform: scale(1); }
+
+  .zoom-btn {
+    position: absolute; top: 20px; right: 20px; z-index: 3;
+    border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(11, 13, 18, 0.74);
+    color: rgba(241, 244, 250, 0.92); font-family: var(--sans); font-size: 10px;
+    padding: 2px 7px; border-radius: 6px; cursor: pointer; opacity: 0;
+    backdrop-filter: blur(6px); transition: opacity 0.15s ease, background 0.15s ease;
+  }
+  .card:hover .zoom-btn { opacity: 1; }
+  .card.picked .zoom-btn { right: 64px; }
+  .zoom-btn:hover { background: rgba(11, 13, 18, 0.95); color: #fff; }
+
+  /* Exact 260x180 Mini Alma UI */
+  .mini-ui {
+    width: 260px; height: 180px; border-radius: 9px; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: var(--background); color: var(--foreground); font-family: var(--sans);
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 0 0 1px var(--frame-ring);
+  }
+  .m-chrome {
+    height: 18px; flex: none; background: var(--sidebar); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 8px; gap: 5px;
+  }
+  .m-lights { display: flex; gap: 3.5px; }
+  .m-lights i { width: 5px; height: 5px; border-radius: 50%; display: block; opacity: 0.88; }
+  .m-title { font-size: 7.4px; color: var(--muted-foreground); margin-left: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .m-body { flex: 1; display: flex; min-height: 0; }
+  .m-side {
+    width: 62px; flex: none; background: var(--sidebar); border-right: 1px solid var(--sidebar-border);
+    padding: 7px 5px; display: flex; flex-direction: column; gap: 2.5px;
+  }
+  .m-brand { display: flex; align-items: center; gap: 4px; padding: 0 3px 5px; font-size: 8px; font-weight: 700; color: var(--foreground); }
+  .m-brand b {
+    width: 11px; height: 11px; border-radius: 3.5px; background: var(--primary); color: var(--primary-foreground);
+    display: grid; place-items: center; font-size: 7px; font-weight: 800; line-height: 1; flex: none;
+  }
+  .m-nav {
+    display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 4px;
+    font-size: 7px; color: var(--muted-foreground); white-space: nowrap; overflow: hidden;
+  }
+  .m-nav.on { background: var(--sidebar-accent); color: var(--foreground); font-weight: 600; }
+  .m-nav i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.55; flex: none; }
+  .m-nav.on i { background: var(--primary); opacity: 1; }
+  .m-side-sec { margin-top: 4px; padding: 0 4px; font-size: 6px; color: var(--muted-foreground); opacity: 0.72; }
+  .m-side-bar { height: 3px; border-radius: 2px; background: var(--muted-foreground); opacity: 0.30; margin: 2px 4px; }
+
+  .m-main {
+    flex: 1; min-width: 0; background: var(--background); padding: 6px 8px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+  }
+  .m-user {
+    align-self: flex-end; background: var(--chat-user-bg); border: 1px solid var(--border);
+    color: var(--foreground); font-size: 7.2px; line-height: 1.3;
+    padding: 2.5px 6px; border-radius: 6px 6px 2px 6px; max-width: 88%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .m-lines { display: flex; flex-direction: column; gap: 2px; }
+  .m-line1 { font-size: 7.8px; line-height: 1.38; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-line1 strong { color: var(--primary); font-weight: 600; }
+  .m-line2 { font-size: 7.2px; line-height: 1.35; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .m-dots-row { display: flex; align-items: center; gap: 5px; padding: 1px 0; }
+  .m-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 0.75px var(--dot-ring); }
+  .m-dot-sep { font-size: 6.4px; color: var(--muted-foreground); margin-left: 1px; font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-dot-ok { margin-left: auto; font-size: 7px; font-weight: 700; color: var(--sec-accent); }
+
+  .m-code { background: var(--card); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+  .m-code-h {
+    height: 12px; background: var(--muted); border-bottom: 1px solid var(--border);
+    padding: 0 5px; display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 6.2px; color: var(--muted-foreground);
+  }
+  .m-code pre { margin: 0; padding: 3.5px 5.5px 4px; font-family: var(--mono); font-size: 6.6px; line-height: 1.46; color: var(--foreground); overflow: hidden; }
+
+  .m-input {
+    height: 16px; background: var(--input); border: 1px solid var(--border); border-radius: 5px;
+    padding: 0 2.5px 0 6px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .m-input span { font-size: 6.8px; color: var(--muted-foreground); }
+  .m-send {
+    width: 11px; height: 11px; border-radius: 3px; background: var(--primary); color: var(--primary-foreground);
+    font-size: 7px; font-weight: 800; display: grid; place-items: center; line-height: 1;
+  }
+
+  .meta { margin-top: 13px; }
+  .meta-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .name-wrap { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  .num { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none; }
+  .cname { font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .hex-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 6px 2px 5px; border-radius: 6px;
+    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; font-variant-numeric: tabular-nums;
+    cursor: pointer; transition: background 0.14s ease, color 0.14s ease; flex: none;
+  }
+  .hex-btn:hover { background: rgba(255, 255, 255, 0.11); color: var(--ink); }
+  .hex-btn .sw { width: 8px; height: 8px; border-radius: 50%; display: block; flex: none; }
+  .hex-btn .sw2 { width: 6px; height: 6px; border-radius: 50%; display: block; flex: none; opacity: 0.9; }
+
+  .vibe { margin: 6px 0 0; font-size: 11.8px; line-height: 1.54; color: var(--ink-2); min-height: 36px; }
+
+  /* Dock */
+  .dock {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+    opacity: 0; pointer-events: none; z-index: 40;
+    display: flex; align-items: center; gap: 12px; padding: 9px 12px 9px 16px;
+    border-radius: 12px; background: rgba(18, 21, 29, 0.94); border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); backdrop-filter: blur(14px);
+    transition: opacity 0.18s ease, transform 0.18s ease; max-width: min(92vw, 740px);
+  }
+  .dock.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .dock-text { font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dock-text span { color: var(--ink-2); }
+  .dock-btn {
+    border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.08);
+    color: var(--ink); font-family: var(--sans); font-size: 12px; padding: 5px 11px;
+    border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+  .dock-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .dock-btn.pri { background: #f1f4fa; color: #0b0d12; border-color: transparent; font-weight: 600; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(6, 8, 12, 0.78); backdrop-filter: blur(8px);
+    z-index: 60; display: none; place-items: center; padding: 24px;
+  }
+  .modal-bg.open { display: grid; }
+  .modal {
+    width: min(680px, 94vw); background: #12151d; border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px; padding: 20px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+  .modal-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .modal-title h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .modal-title small { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+  .modal-close {
+    border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+    width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px; display: grid; place-items: center;
+  }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+
+  .big-ui {
+    width: 100%; height: 360px; border-radius: 11px; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: var(--background); color: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--frame-ring);
+  }
+  .big-ui .b-chrome { height: 30px; background: var(--sidebar); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 12px; gap: 8px; flex: none; }
+  .big-ui .b-lights { display: flex; gap: 6px; }
+  .big-ui .b-lights i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+  .big-ui .b-chrome span { font-size: 11px; color: var(--muted-foreground); }
+  .big-ui .b-body { flex: 1; display: flex; min-height: 0; }
+  .big-ui .b-side { width: 148px; flex: none; background: var(--sidebar); border-right: 1px solid var(--sidebar-border); padding: 12px 9px; display: flex; flex-direction: column; gap: 3px; }
+  .big-ui .b-brand { display: flex; align-items: center; gap: 7px; padding: 0 5px 10px; font-size: 12.5px; font-weight: 700; }
+  .big-ui .b-brand b { width: 18px; height: 18px; border-radius: 5px; background: var(--primary); color: var(--primary-foreground); display: grid; place-items: center; font-size: 10px; }
+  .big-ui .b-nav { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 6px; font-size: 11px; color: var(--muted-foreground); }
+  .big-ui .b-nav.on { background: var(--sidebar-accent); color: var(--foreground); font-weight: 600; }
+  .big-ui .b-nav i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+  .big-ui .b-nav.on i { background: var(--primary); opacity: 1; }
+  .big-ui .b-sec { margin-top: 10px; padding: 0 7px 2px; font-size: 9.5px; color: var(--muted-foreground); opacity: 0.72; }
+  .big-ui .b-main { flex: 1; min-width: 0; background: var(--background); padding: 14px 16px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .big-ui .b-user { align-self: flex-end; background: var(--chat-user-bg); border: 1px solid var(--border); color: var(--foreground); padding: 7px 11px; border-radius: 10px 10px 3px 10px; font-size: 11.5px; max-width: 82%; }
+  .big-ui .b-asst { font-size: 11.5px; line-height: 1.65; color: var(--foreground); }
+  .big-ui .b-asst strong { color: var(--primary); }
+  .big-ui .b-asst .sub { display: block; margin-top: 3px; color: var(--muted-foreground); font-size: 11px; }
+  .big-ui .b-tool { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted-foreground); }
+  .big-ui .b-tool .ok { margin-left: auto; color: var(--sec-accent); font-weight: 700; }
+  .big-ui .b-code { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .big-ui .b-code-h { padding: 4px 10px; background: var(--muted); border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 10px; color: var(--muted-foreground); }
+  .big-ui .b-code pre { margin: 0; padding: 8px 10px; font-family: var(--mono); font-size: 10.5px; line-height: 1.62; color: var(--foreground); }
+  .big-ui .b-input { height: 32px; background: var(--input); border: 1px solid var(--border); border-radius: 9px; padding: 0 6px 0 11px; display: flex; align-items: center; justify-content: space-between; }
+  .big-ui .b-input span { font-size: 11px; color: var(--muted-foreground); }
+  .big-ui .b-send { width: 21px; height: 21px; border-radius: 6px; background: var(--primary); color: var(--primary-foreground); display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+
+  .modal-foot { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .modal-swatches { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .msw { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 11px; color: var(--ink-2); background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; }
+  .msw i { width: 9px; height: 9px; border-radius: 3px; display: block; }
+  .modal-stat { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+  .toast {
+    position: fixed; top: 20px; left: 50%; transform: translate(-50%, -8px);
+    opacity: 0; pointer-events: none; z-index: 80;
+    background: #1b1f29; color: var(--ink); border: 1px solid rgba(255,255,255,0.14);
+    padding: 7px 14px; border-radius: 9px; font-size: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45); transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">ALMA CRYSTAL-CLEAR MASTERPIECE EDITION · 16 PALETTES</div>
+    <h1>清透名画主题 · 16 套高清晰美学方案</h1>
+    <p>彻底去掉旧版偏黄/发灰的“护眼滤镜”感：浅色全部升级为极净瓷白/雪白画廊底，暗色全部升级为洁净深邃底 + 莹润高亮白字（正文对比度 16–18:1、次级文字 6.4–7.8:1，不刺眼且一眼看清），色彩只交给纯净的名画宝石主色与精致结构层次。这 16 套已全部替换同步进 Alma「自定义主题」。</p>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>清透名画 · 深夜组</h2>
+      <span class="sec-sub">克莱因 / 夏加尔 / 马蒂斯 / 霍克尼 / 康定斯基 / 张大千 / 惠斯勒 / 梵高（去黄清辉版）</span>
+      <span class="sec-count">01 – 08</span>
+    </div>
+    <div class="grid" id="gridDark"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>清透名画 · 亮白画廊组</h2>
+      <span class="sec-sub">莫奈 / 克莱因 / 马格利特 / 蒙德里安 / 北斋 / 莫奈紫藤 / 霍克尼 / 欧姬芙（零护眼黄）</span>
+      <span class="sec-count">09 – 16</span>
+    </div>
+    <div class="grid" id="gridLight"></div>
+  </section>
+</div>
+
+<div class="dock" id="dock">
+  <div class="dock-text" id="dockText"></div>
+  <button class="dock-btn" id="dockClear">清空</button>
+  <button class="dock-btn pri" id="dockCopy">复制备选名单</button>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">
+        <h3 id="mName"></h3>
+        <small id="mSub"></small>
+      </div>
+      <button class="modal-close" id="mClose" title="关闭 (Esc)">×</button>
+    </div>
+    <div id="mStage"></div>
+    <div class="modal-foot">
+      <div class="modal-swatches" id="mSwatches"></div>
+      <div class="modal-stat" id="mStat"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+window.__CANDIDATES__ = [
+  {
+    "id": "klein-blue",
+    "slug": "klein_blue",
+    "num": "01",
+    "group": "clear_masterpiece",
+    "artist": "伊夫·克莱因",
+    "work": "国际克莱因蓝 IKB 191 · 1962",
+    "name": "克莱因 · 国际蓝夜",
+    "en": "Yves Klein · IKB Midnight",
+    "vibe": "极致洁净的深蓝曜石底 + 极清星光白字，点亮纯正通透的克莱因电钴蓝",
+    "temp": "深蓝曜石",
+    "type": "dark",
+    "primaryHex": "#7aa1f3",
+    "secondaryHex": "#57dddc",
+    "bgHex": "#0f151f",
+    "fgHex": "#f1f5fa",
+    "contrastFg": 16.7,
+    "contrastPri": 7.2,
+    "base30": {
+      "darker_black": "#070b14",
+      "black": "#050911",
+      "black2": "#0b1019",
+      "one_bg": "#0f151f",
+      "statusline_bg": "#090e17",
+      "one_bg2": "#1b222e",
+      "one_bg3": "#232a36",
+      "lightbg": "#202631",
+      "line": "#272c36",
+      "grey": "#2a303b",
+      "grey_fg": "#7d838e",
+      "grey_fg2": "#959aa4",
+      "light_grey": "#aeb3bb",
+      "white": "#f1f5fa",
+      "blue": "#7aa1f3",
+      "nord_blue": "#6c94e9",
+      "folder_bg": "#7aa1f3",
+      "pmenu_bg": "#232a36",
+      "red": "#ee7f7e",
+      "orange": "#f1a272",
+      "yellow": "#f1c459",
+      "green": "#57dddc",
+      "teal": "#5cd5c8",
+      "cyan": "#5dd3ed",
+      "purple": "#b0a6ee",
+      "pink": "#f090c6",
+      "vibrant_green": "#5decea",
+      "sun": "#f7d381",
+      "dark_purple": "#9d96cd",
+      "baby_pink": "#eda9ce"
+    },
+    "base16": {
+      "base00": "#0f151f",
+      "base01": "#1b222e",
+      "base02": "#232a36",
+      "base03": "#7d838e",
+      "base04": "#959aa4",
+      "base05": "#f1f5fa",
+      "base06": "#f6faff",
+      "base07": "#fbfdff",
+      "base08": "#ee7f7e",
+      "base09": "#f1a272",
+      "base0A": "#f1c459",
+      "base0B": "#57dddc",
+      "base0C": "#5dd3ed",
+      "base0D": "#7aa1f3",
+      "base0E": "#b0a6ee",
+      "base0F": "#9d96cd"
+    }
+  },
+  {
+    "id": "chagall-blue",
+    "slug": "chagall_blue",
+    "num": "02",
+    "group": "clear_masterpiece",
+    "artist": "马克·夏加尔",
+    "work": "蓝色幻想 · 1911",
+    "name": "夏加尔 · 蓝梦星夜",
+    "en": "Chagall · Clear Blue Dream",
+    "vibe": "升级去雾版深靛星夜底 + 纯澈高清晰星白字，配梦境绯玫与星辰翡翠",
+    "temp": "深靛星夜",
+    "type": "dark",
+    "primaryHex": "#f57bbe",
+    "secondaryHex": "#56debd",
+    "bgHex": "#121420",
+    "fgHex": "#f3f4fb",
+    "contrastFg": 16.7,
+    "contrastPri": 7.4,
+    "base30": {
+      "darker_black": "#090a15",
+      "black": "#070812",
+      "black2": "#0d0f1b",
+      "one_bg": "#121420",
+      "statusline_bg": "#0b0d18",
+      "one_bg2": "#1e202f",
+      "one_bg3": "#262838",
+      "lightbg": "#222433",
+      "line": "#292b38",
+      "grey": "#2d2f3c",
+      "grey_fg": "#808290",
+      "grey_fg2": "#9799a5",
+      "light_grey": "#b0b2bd",
+      "white": "#f3f4fb",
+      "blue": "#f57bbe",
+      "nord_blue": "#d97cad",
+      "folder_bg": "#f57bbe",
+      "pmenu_bg": "#262838",
+      "red": "#ee7f7e",
+      "orange": "#f1a272",
+      "yellow": "#f1c459",
+      "green": "#56debd",
+      "teal": "#5cd5c8",
+      "cyan": "#5dd3ed",
+      "purple": "#b0a6ee",
+      "pink": "#df93eb",
+      "vibrant_green": "#5dedca",
+      "sun": "#f7d381",
+      "dark_purple": "#9d96cd",
+      "baby_pink": "#e0abe8"
+    },
+    "base16": {
+      "base00": "#121420",
+      "base01": "#1e202f",
+      "base02": "#262838",
+      "base03": "#808290",
+      "base04": "#9799a5",
+      "base05": "#f3f4fb",
+      "base06": "#f8f9ff",
+      "base07": "#fcfdff",
+      "base08": "#ee7f7e",
+      "base09": "#f1a272",
+      "base0A": "#f1c459",
+      "base0B": "#56debd",
+      "base0C": "#5dd3ed",
+      "base0D": "#f57bbe",
+      "base0E": "#b0a6ee",
+      "base0F": "#9d96cd"
+    }
+  },
+  {
+    "id": "matisse-coral-dark",
+    "slug": "matisse_coral_dark",
+    "num": "03",
+    "group": "clear_masterpiece",
+    "artist": "亨利·马蒂斯",
+    "work": "爵士剪纸 · 1947",
+    "name": "马蒂斯 · 石墨珊瑚",
+    "en": "Matisse · Graphite Coral",
+    "vibe": "纯净冷石墨暗墙 + 雪白锐利字，配鲜明通透的珊瑚朱红与马蒂斯蓝",
+    "temp": "纯净冷石墨",
+    "type": "dark",
+    "primaryHex": "#f4786f",
+    "secondaryHex": "#80b5f1",
+    "bgHex": "#14171b",
+    "fgHex": "#f2f5f8",
+    "contrastFg": 16.4,
+    "contrastPri": 6.6,
+    "base30": {
+      "darker_black": "#0b0d10",
+      "black": "#080b0e",
+      "black2": "#0f1215",
+      "one_bg": "#14171b",
+      "statusline_bg": "#0d1013",
+      "one_bg2": "#202428",
+      "one_bg3": "#282c30",
+      "lightbg": "#24282c",
+      "line": "#2b2e32",
+      "grey": "#2f3236",
+      "grey_fg": "#7e848a",
+      "grey_fg2": "#969aa0",
+      "light_grey": "#afb3b8",
+      "white": "#f2f5f8",
+      "blue": "#f4786f",
+      "nord_blue": "#dc746b",
+      "folder_bg": "#f4786f",
+      "pmenu_bg": "#282c30",
+      "red": "#eb7ba4",
+      "orange": "#f1a272",
+      "yellow": "#f1c459",
+      "green": "#80b5f1",
+      "teal": "#5cd5c8",
+      "cyan": "#5dd3ed",
+      "purple": "#b0a6ee",
+      "pink": "#f090c6",
+      "vibrant_green": "#96c2f4",
+      "sun": "#f7d381",
+      "dark_purple": "#9d96cd",
+      "baby_pink": "#eda9ce"
+    },
+    "base16": {
+      "base00": "#14171b",
+      "base01": "#202428",
+      "base02": "#282c30",
+      "base03": "#7e848a",
+      "base04": "#969aa0",
+      "base05": "#f2f5f8",
+      "base06": "#f7fafd",
+      "base07": "#fbfdff",
+      "base08": "#eb7ba4",
+      "base09": "#f1a272",
+      "base0A": "#f1c459",
+      "base0B": "#80b5f1",
+      "base0C": "#5dd3ed",
+      "base0D": "#f4786f",
+      "base0E": "#b0a6ee",
+      "base0F": "#9d96cd"
+    }
+  },
+  {
+    "id": "hockney-nightpool",
+    "slug": "hockney_nightpool",
+    "num": "04",
+    "group": "clear_masterpiece",
+    "artist": "大卫·霍克尼",
+    "work": "午夜泳池 · 1972",
+    "name": "霍克尼 · 午夜泳池",
+    "en": "Hockney · Midnight Pool",
+    "vibe": "清澈深海松石底 + 海盐莹白字，配发光碧蓝泳池色与火烈鸟玫粉",
+    "temp": "深海松石",
+    "type": "dark",
+    "primaryHex": "#4bd8e8",
+    "secondaryHex": "#f388b9",
+    "bgHex": "#0d1b1e",
+    "fgHex": "#eff7f8",
+    "contrastFg": 16.2,
+    "contrastPri": 10.3,
+    "base30": {
+      "darker_black": "#061014",
+      "black": "#040e11",
+      "black2": "#091519",
+      "one_bg": "#0d1b1e",
+      "statusline_bg": "#071317",
+      "one_bg2": "#19282c",
+      "one_bg3": "#213035",
+      "lightbg": "#1e2c30",
+      "line": "#253236",
+      "grey": "#29363a",
+      "grey_fg": "#79868a",
+      "grey_fg2": "#919ca0",
+      "light_grey": "#abb5b8",
+      "white": "#eff7f8",
+      "blue": "#4bd8e8",
+      "nord_blue": "#67c7d3",
+      "folder_bg": "#4bd8e8",
+      "pmenu_bg": "#213035",
+      "red": "#ee7f7e",
+      "orange": "#f1a272",
+      "yellow": "#f1c459",
+      "green": "#f388b9",
+      "teal": "#5cd5c8",
+      "cyan": "#8cc9f2",
+      "purple": "#b0a6ee",
+      "pink": "#f090c6",
+      "vibrant_green": "#f49dc4",
+      "sun": "#f7d381",
+      "dark_purple": "#9d96cd",
+      "baby_pink": "#eda9ce"
+    },
+    "base16": {
+      "base00": "#0d1b1e",
+      "base01": "#19282c",
+      "base02": "#213035",
+      "base03": "#79868a",
+      "base04": "#919ca0",
+      "base05": "#eff7f8",
+      "base06": "#f4fcfd",
+      "base07": "#fafeff",
+      "base08": "#ee7f7e",
+      "base09": "#f1a272",
+      "base0A": "#f1c459",
+      "base0B": "#f388b9",
+      "base0C": "#8cc9f2",
+      "base0D": "#4bd8e8",
+      "base0E": "#b0a6ee",
+      "base0F": "#9d96cd"
+    }
+  },
+  {
+    "id": "kandinsky-circle",
+    "slug": "kandinsky_circle",
+    "num": "05",
+    "group": "clear_masterpiece",
+    "artist": "康定斯基",
+    "work": "几个圆 · 1926",
+    "name": "康定斯基 · 蓝骑星环",
+    "en": "Kandinsky · Cosmic Circles",
+    "vibe": "深宇宙墨蓝底 + 极清月白字，配琉璃紫蓝与跃动朱橙，几何通透感拉满",
+    "temp": "宇宙墨蓝",
+    "type": "dark",
+    "primaryHex": "#9a9bf3",
+    "secondaryHex": "#f4a676",
+    "bgHex": "#11131f",
+    "fgHex": "#f2f4fb",
+    "contrastFg": 16.8,
+    "contrastPri": 7.4,
+    "base30": {
+      "darker_black": "#080a14",
+      "black": "#060811",
+      "black2": "#0c0f19",
+      "one_bg": "#11131f",
+      "statusline_bg": "#0a0d17",
+      "one_bg2": "#1d202e",
+      "one_bg3": "#252836",
+      "lightbg": "#212431",
+      "line": "#282b37",
+      "grey": "#2c2f3b",
+      "grey_fg": "#7f838f",
+      "grey_fg2": "#9699a5",
+      "light_grey": "#afb2bc",
+      "white": "#f2f4fb",
+      "blue": "#9a9bf3",
+      "nord_blue": "#8e8fe5",
+      "folder_bg": "#9a9bf3",
+      "pmenu_bg": "#252836",
+      "red": "#ee7f7e",
+      "orange": "#f1a272",
+      "yellow": "#f1c459",
+      "green": "#f4a676",
+      "teal": "#5cd5c8",
+      "cyan": "#5dd3ed",
+      "purple": "#d195ee",
+      "pink": "#f090c6",
+      "vibrant_green": "#f6b893",
+      "sun": "#f7d381",
+      "dark_purple": "#b78acd",
+      "baby_pink": "#eda9ce"
+    },
+    "base16": {
+      "base00": "#11131f",
+      "base01": "#1d202e",
+      "base02": "#252836",
+      "base03": "#7f838f",
+      "base04": "#9699a5",
+      "base05": "#f2f4fb",
+      "base06": "#f7f9ff",
+      "base07": "#fcfdff",
+      "base08": "#ee7f7e",
+      "base09": "#f1a272",
+      "base0A": "#f1c459",
+      "base0B": "#f4a676",
+      "base0C": "#5dd3ed",
+      "base0D": "#9a9bf3",
+      "base0E": "#d195ee",
+      "base0F": "#b78acd"
+    }
+  },
+  {
+    "id": "zhangdaqian-splash",
+    "slug": "zhangdaqian_splash",
+    "num": "06",
+    "group": "clear_masterpiece",
+    "artist": "张大千",
+    "work": "泼彩青绿 · 幽谷图",
+    "name": "张大千 · 泼彩青绿",
+    "en": "Zhang Daqian · Splash Jade",
+    "vibe": "深冷石青黛墨底 + 清玉莹白字，泼出一抹透亮青绿翠玉与矿物晴蓝",
+    "temp": "冷青黛墨",
+    "type": "dark",
+    "primaryHex": "#56dea4",
+    "secondaryHex": "#77baf2",
+    "bgHex": "#0c1a17",
+    "fgHex": "#eff6f4",
+    "contrastFg": 16.3,
+    "contrastPri": 10.5,
+    "base30": {
+      "darker_black": "#050f0d",
+      "black": "#030d0b",
+      "black2": "#081412",
+      "one_bg": "#0c1a17",
+      "statusline_bg": "#061210",
+      "one_bg2": "#172724",
+      "one_bg3": "#1f2f2c",
+      "lightbg": "#1c2b28",
+      "line": "#24312e",
+      "grey": "#273532",
+      "grey_fg": "#798684",
+      "grey_fg2": "#919d9a",
+      "light_grey": "#abb5b3",
+      "white": "#eff6f4",
+      "blue": "#56dea4",
+      "nord_blue": "#72c9a0",
+      "folder_bg": "#56dea4",
+      "pmenu_bg": "#1f2f2c",
+      "red": "#ee7f7e",
+      "orange": "#f1a272",
+      "yellow": "#f1c459",
+      "green": "#77baf2",
+      "teal": "#5cd5c8",
+      "cyan": "#5dd3ed",
+      "purple": "#b0a6ee",
+      "pink": "#f090c6",
+      "vibrant_green": "#90c6f4",
+      "sun": "#f7d381",
+      "dark_purple": "#9d96cd",
+      "baby_pink": "#eda9ce"
+    },
+    "base16": {
+      "base00": "#0c1a17",
+      "base01": "#172724",
+      "base02": "#1f2f2c",
+      "base03": "#798684",
+      "base04": "#919d9a",
+      "base05": "#eff6f4",
+      "base06": "#f4fbf9",
+      "base07": "#f8fffc",
+      "base08": "#ee7f7e",
+      "base09": "#f1a272",
+      "base0A": "#f1c459",
+      "base0B": "#77baf2",
+      "base0C": "#5dd3ed",
+      "base0D": "#56dea4",
+      "base0E": "#b0a6ee",
+      "base0F": "#9d96cd"
+    }
+  },
+  {
+    "id": "whistler-nocturne",
+    "slug": "whistler_nocturne",
+    "num": "07",
+    "group": "clear_masterpiece",
+    "artist": "惠斯勒",
+    "work": "蓝银夜曲 · 1871",
+    "name": "惠斯勒 · 蓝银夜曲",
+    "en": "Whistler · Blue & Silver",
+    "vibe": "泰晤士河清冷蓝银石墨底 + 银辉白字，配清冽冰湖蓝与远岸微光金",
+    "temp": "蓝银石墨",
+    "type": "dark",
+    "primaryHex": "#4ccbf6",
+    "secondaryHex": "#edc56b",
+    "bgHex": "#131b21",
+    "fgHex": "#f1f6f9",
+    "contrastFg": 16.0,
+    "contrastPri": 9.3,
+    "base30": {
+      "darker_black": "#0a1116",
+      "black": "#080f13",
+      "black2": "#0e161c",
+      "one_bg": "#131b21",
+      "statusline_bg": "#0c1419",
+      "one_bg2": "#1f2930",
+      "one_bg3": "#273138",
+      "lightbg": "#232d33",
+      "line": "#2b3339",
+      "grey": "#2e373d",
+      "grey_fg": "#7c858b",
+      "grey_fg2": "#939ba0",
+      "light_grey": "#adb4b8",
+      "white": "#f1f6f9",
+      "blue": "#4ccbf6",
+      "nord_blue": "#6abad8",
+      "folder_bg": "#4ccbf6",
+      "pmenu_bg": "#273138",
+      "red": "#ee7f7e",
+      "orange": "#f1a272",
+      "yellow": "#f1c459",
+      "green": "#edc56b",
+      "teal": "#5cd5c8",
+      "cyan": "#5ed7d0",
+      "purple": "#b0a6ee",
+      "pink": "#f090c6",
+      "vibrant_green": "#f8d37f",
+      "sun": "#f7d381",
+      "dark_purple": "#9d96cd",
+      "baby_pink": "#eda9ce"
+    },
+    "base16": {
+      "base00": "#131b21",
+      "base01": "#1f2930",
+      "base02": "#273138",
+      "base03": "#7c858b",
+      "base04": "#939ba0",
+      "base05": "#f1f6f9",
+      "base06": "#f6fbfe",
+      "base07": "#fcfeff",
+      "base08": "#ee7f7e",
+      "base09": "#f1a272",
+      "base0A": "#f1c459",
+      "base0B": "#edc56b",
+      "base0C": "#5ed7d0",
+      "base0D": "#4ccbf6",
+      "base0E": "#b0a6ee",
+      "base0F": "#9d96cd"
+    }
+  },
+  {
+    "id": "vangogh-clear",
+    "slug": "vangogh_clear",
+    "num": "08",
+    "group": "clear_masterpiece",
+    "artist": "梵高",
+    "work": "星月夜 · 清辉版 · 1889",
+    "name": "梵高 · 清辉星月",
+    "en": "Van Gogh · Crisp Starry",
+    "vibe": "去掉旧版发黄滤镜：深钴星夜底 + 极清星白字，只让明月流金与天青闪耀",
+    "temp": "深钴星夜",
+    "type": "dark",
+    "primaryHex": "#f7c447",
+    "secondaryHex": "#69c5f3",
+    "bgHex": "#0d1622",
+    "fgHex": "#f2f6fa",
+    "contrastFg": 16.7,
+    "contrastPri": 11.2,
+    "base30": {
+      "darker_black": "#050c17",
+      "black": "#040a13",
+      "black2": "#09111c",
+      "one_bg": "#0d1622",
+      "statusline_bg": "#070f1a",
+      "one_bg2": "#182331",
+      "one_bg3": "#202b3a",
+      "lightbg": "#1d2735",
+      "line": "#242d3a",
+      "grey": "#28323e",
+      "grey_fg": "#7b8491",
+      "grey_fg2": "#929ba6",
+      "light_grey": "#acb3be",
+      "white": "#f2f6fa",
+      "blue": "#f7c447",
+      "nord_blue": "#deba6a",
+      "folder_bg": "#f7c447",
+      "pmenu_bg": "#202b3a",
+      "red": "#ee7f7e",
+      "orange": "#f1a272",
+      "yellow": "#d0d259",
+      "green": "#69c5f3",
+      "teal": "#5cd5c8",
+      "cyan": "#5dd3ed",
+      "purple": "#b0a6ee",
+      "pink": "#f090c6",
+      "vibrant_green": "#8ad0f5",
+      "sun": "#dcdf78",
+      "dark_purple": "#9d96cd",
+      "baby_pink": "#eda9ce"
+    },
+    "base16": {
+      "base00": "#0d1622",
+      "base01": "#182331",
+      "base02": "#202b3a",
+      "base03": "#7b8491",
+      "base04": "#929ba6",
+      "base05": "#f2f6fa",
+      "base06": "#f7fbff",
+      "base07": "#fcfeff",
+      "base08": "#ee7f7e",
+      "base09": "#f1a272",
+      "base0A": "#d0d259",
+      "base0B": "#69c5f3",
+      "base0C": "#5dd3ed",
+      "base0D": "#f7c447",
+      "base0E": "#b0a6ee",
+      "base0F": "#9d96cd"
+    }
+  },
+  {
+    "id": "monet-sunrise",
+    "slug": "monet_sunrise",
+    "num": "09",
+    "group": "clear_masterpiece",
+    "artist": "莫奈",
+    "work": "日出·印象 · 晴光版 · 1872",
+    "name": "莫奈 · 晴光日出",
+    "en": "Monet · Clear Sunrise",
+    "vibe": "彻底去灰去黄：洁净晨光瓷白底 + 锐利港湾深蓝墨字，点亮一轮跃动朝阳朱橙",
+    "temp": "晨光瓷白",
+    "type": "light",
+    "primaryHex": "#b73c20",
+    "secondaryHex": "#266983",
+    "bgHex": "#f9fcfe",
+    "fgHex": "#0b1b25",
+    "contrastFg": 17.0,
+    "contrastPri": 5.5,
+    "base30": {
+      "black": "#f9fcfe",
+      "one_bg": "#f9fcfe",
+      "black2": "#ecf2f6",
+      "darker_black": "#e7eef3",
+      "one_bg2": "#eff5f8",
+      "one_bg3": "#e4eaee",
+      "lightbg": "#eaf0f4",
+      "statusline_bg": "#e7eef3",
+      "line": "#dbdfe2",
+      "grey": "#d1d5d8",
+      "grey_fg": "#58646c",
+      "grey_fg2": "#47535c",
+      "light_grey": "#313e47",
+      "white": "#0b1b25",
+      "blue": "#b73c20",
+      "nord_blue": "#b55843",
+      "folder_bg": "#b73c20",
+      "pmenu_bg": "#e7eef3",
+      "red": "#8f375a",
+      "orange": "#7e5c27",
+      "yellow": "#7b6229",
+      "green": "#276740",
+      "teal": "#26605a",
+      "cyan": "#266983",
+      "purple": "#564695",
+      "pink": "#8a3969",
+      "vibrant_green": "#276740",
+      "sun": "#846e3e",
+      "dark_purple": "#453a75",
+      "baby_pink": "#713b5a"
+    },
+    "base16": {
+      "base00": "#f9fcfe",
+      "base01": "#ecf2f6",
+      "base02": "#e7eef3",
+      "base03": "#58646c",
+      "base04": "#47535c",
+      "base05": "#0b1b25",
+      "base06": "#081722",
+      "base07": "#06151f",
+      "base08": "#8f375a",
+      "base09": "#7e5c27",
+      "base0A": "#7b6229",
+      "base0B": "#276740",
+      "base0C": "#266983",
+      "base0D": "#b73c20",
+      "base0E": "#564695",
+      "base0F": "#453a75"
+    }
+  },
+  {
+    "id": "klein-gallery",
+    "slug": "klein_gallery",
+    "num": "10",
+    "group": "clear_masterpiece",
+    "artist": "伊夫·克莱因",
+    "work": "画廊国际蓝 · 1960",
+    "name": "克莱因 · 白墙国际蓝",
+    "en": "Yves Klein · Gallery IKB",
+    "vibe": "MoMA 极净冷白画廊墙 + 刀锋石墨深字，衬一笔殿堂级国际克莱因蓝",
+    "temp": "画廊极净白",
+    "type": "light",
+    "primaryHex": "#1a4bcb",
+    "secondaryHex": "#2a7667",
+    "bgHex": "#fbfcff",
+    "fgHex": "#10151e",
+    "contrastFg": 17.8,
+    "contrastPri": 7.0,
+    "base30": {
+      "black": "#fbfcff",
+      "one_bg": "#fbfcff",
+      "black2": "#eff2f7",
+      "darker_black": "#eaeef4",
+      "one_bg2": "#f2f5f9",
+      "one_bg3": "#e7eaef",
+      "lightbg": "#edf0f5",
+      "statusline_bg": "#eaeef4",
+      "line": "#dddfe3",
+      "grey": "#d3d6d9",
+      "grey_fg": "#5e6269",
+      "grey_fg2": "#4d5159",
+      "light_grey": "#373c44",
+      "white": "#10151e",
+      "blue": "#1a4bcb",
+      "nord_blue": "#3960ba",
+      "folder_bg": "#1a4bcb",
+      "pmenu_bg": "#eaeef4",
+      "red": "#94383a",
+      "orange": "#8f5127",
+      "yellow": "#7b6229",
+      "green": "#2a7667",
+      "teal": "#26605a",
+      "cyan": "#27616e",
+      "purple": "#564695",
+      "pink": "#8a3969",
+      "vibrant_green": "#2a7667",
+      "sun": "#846e3e",
+      "dark_purple": "#453a75",
+      "baby_pink": "#713b5a"
+    },
+    "base16": {
+      "base00": "#fbfcff",
+      "base01": "#eff2f7",
+      "base02": "#eaeef4",
+      "base03": "#5e6269",
+      "base04": "#4d5159",
+      "base05": "#10151e",
+      "base06": "#0c121a",
+      "base07": "#0a1018",
+      "base08": "#94383a",
+      "base09": "#8f5127",
+      "base0A": "#7b6229",
+      "base0B": "#2a7667",
+      "base0C": "#27616e",
+      "base0D": "#1a4bcb",
+      "base0E": "#564695",
+      "base0F": "#453a75"
+    }
+  },
+  {
+    "id": "magritte-sky",
+    "slug": "magritte_sky",
+    "num": "11",
+    "group": "clear_masterpiece",
+    "artist": "雷内·马格利特",
+    "work": "光之帝国 · 晴空",
+    "name": "马格利特 · 晴空白瓷",
+    "en": "Magritte · Clear Sky",
+    "vibe": "极净晴空瓷白底（零泛黄）+ 锐利深海蓝黑字，配清透马格利特天青蓝",
+    "temp": "晴空瓷白",
+    "type": "light",
+    "primaryHex": "#2067a8",
+    "secondaryHex": "#955d26",
+    "bgHex": "#f9fcff",
+    "fgHex": "#0e1927",
+    "contrastFg": 17.2,
+    "contrastPri": 5.7,
+    "base30": {
+      "black": "#f9fcff",
+      "one_bg": "#f9fcff",
+      "black2": "#ecf2f7",
+      "darker_black": "#e8eef4",
+      "one_bg2": "#f0f4f9",
+      "one_bg3": "#e4eaf0",
+      "lightbg": "#ebf0f5",
+      "statusline_bg": "#e8eef4",
+      "line": "#dbdfe3",
+      "grey": "#d2d5d9",
+      "grey_fg": "#5a636d",
+      "grey_fg2": "#49525e",
+      "light_grey": "#333d48",
+      "white": "#0e1927",
+      "blue": "#2067a8",
+      "nord_blue": "#3273b2",
+      "folder_bg": "#2067a8",
+      "pmenu_bg": "#e8eef4",
+      "red": "#94383a",
+      "orange": "#955d26",
+      "yellow": "#7b6229",
+      "green": "#276740",
+      "teal": "#26605a",
+      "cyan": "#27616e",
+      "purple": "#564695",
+      "pink": "#8a3969",
+      "vibrant_green": "#276740",
+      "sun": "#846e3e",
+      "dark_purple": "#453a75",
+      "baby_pink": "#713b5a"
+    },
+    "base16": {
+      "base00": "#f9fcff",
+      "base01": "#ecf2f7",
+      "base02": "#e8eef4",
+      "base03": "#5a636d",
+      "base04": "#49525e",
+      "base05": "#0e1927",
+      "base06": "#0a1523",
+      "base07": "#081321",
+      "base08": "#94383a",
+      "base09": "#955d26",
+      "base0A": "#7b6229",
+      "base0B": "#276740",
+      "base0C": "#27616e",
+      "base0D": "#2067a8",
+      "base0E": "#564695",
+      "base0F": "#453a75"
+    }
+  },
+  {
+    "id": "mondrian-grid",
+    "slug": "mondrian_grid",
+    "num": "12",
+    "group": "clear_masterpiece",
+    "artist": "蒙德里安",
+    "work": "红蓝黄构成 · 1930",
+    "name": "蒙德里安 · 纯白构成",
+    "en": "Mondrian · Pure Grid",
+    "vibe": "建筑级零杂色纯素亮白 + 极锐炭黑墨字，配克制精准的蒙德里安朱红与群青",
+    "temp": "建筑纯素白",
+    "type": "light",
+    "primaryHex": "#b42728",
+    "secondaryHex": "#225fb5",
+    "bgHex": "#fbfcfe",
+    "fgHex": "#111417",
+    "contrastFg": 18.0,
+    "contrastPri": 6.3,
+    "base30": {
+      "black": "#fbfcfe",
+      "one_bg": "#fbfcfe",
+      "black2": "#f0f2f4",
+      "darker_black": "#ebeef1",
+      "one_bg2": "#f3f5f7",
+      "one_bg3": "#e8eaed",
+      "lightbg": "#eef0f2",
+      "statusline_bg": "#ebeef1",
+      "line": "#dedfe1",
+      "grey": "#d4d6d7",
+      "grey_fg": "#5d6369",
+      "grey_fg2": "#4b5259",
+      "light_grey": "#363d43",
+      "white": "#111417",
+      "blue": "#b42728",
+      "nord_blue": "#b14b45",
+      "folder_bg": "#b42728",
+      "pmenu_bg": "#ebeef1",
+      "red": "#8f375a",
+      "orange": "#8f5127",
+      "yellow": "#7b6229",
+      "green": "#276740",
+      "teal": "#26605a",
+      "cyan": "#225fb5",
+      "purple": "#564695",
+      "pink": "#8a3969",
+      "vibrant_green": "#276740",
+      "sun": "#846e3e",
+      "dark_purple": "#453a75",
+      "baby_pink": "#713b5a"
+    },
+    "base16": {
+      "base00": "#fbfcfe",
+      "base01": "#f0f2f4",
+      "base02": "#ebeef1",
+      "base03": "#5d6369",
+      "base04": "#4b5259",
+      "base05": "#111417",
+      "base06": "#0d1013",
+      "base07": "#0b0e11",
+      "base08": "#8f375a",
+      "base09": "#8f5127",
+      "base0A": "#7b6229",
+      "base0B": "#276740",
+      "base0C": "#225fb5",
+      "base0D": "#b42728",
+      "base0E": "#564695",
+      "base0F": "#453a75"
+    }
+  },
+  {
+    "id": "hokusai-ice",
+    "slug": "hokusai_ice",
+    "num": "13",
+    "group": "clear_masterpiece",
+    "artist": "葛饰北斋",
+    "work": "富岳三十六景 · 清蓝印本",
+    "name": "北斋 · 冰蓝富岳",
+    "en": "Hokusai · Crisp Indigo",
+    "vibe": "去黄提亮的雪白版画纸 + 锐利普鲁士靛墨字，配清冽富士蓝与晴翠松绿",
+    "temp": "雪白版画纸",
+    "type": "light",
+    "primaryHex": "#1c5ca3",
+    "secondaryHex": "#277152",
+    "bgHex": "#f8fcfe",
+    "fgHex": "#0b1a2c",
+    "contrastFg": 17.0,
+    "contrastPri": 6.5,
+    "base30": {
+      "black": "#f8fcfe",
+      "one_bg": "#f8fcfe",
+      "black2": "#ebf2f6",
+      "darker_black": "#e6eef3",
+      "one_bg2": "#eef4f8",
+      "one_bg3": "#e2eaef",
+      "lightbg": "#e9f0f4",
+      "statusline_bg": "#e6eef3",
+      "line": "#dadfe2",
+      "grey": "#d0d5d8",
+      "grey_fg": "#586371",
+      "grey_fg2": "#465262",
+      "light_grey": "#303d4c",
+      "white": "#0b1a2c",
+      "blue": "#1c5ca3",
+      "nord_blue": "#3669a6",
+      "folder_bg": "#1c5ca3",
+      "pmenu_bg": "#e6eef3",
+      "red": "#94383a",
+      "orange": "#8f5127",
+      "yellow": "#7b6229",
+      "green": "#277152",
+      "teal": "#26605a",
+      "cyan": "#27616e",
+      "purple": "#564695",
+      "pink": "#8a3969",
+      "vibrant_green": "#277152",
+      "sun": "#846e3e",
+      "dark_purple": "#453a75",
+      "baby_pink": "#713b5a"
+    },
+    "base16": {
+      "base00": "#f8fcfe",
+      "base01": "#ebf2f6",
+      "base02": "#e6eef3",
+      "base03": "#586371",
+      "base04": "#465262",
+      "base05": "#0b1a2c",
+      "base06": "#081729",
+      "base07": "#061426",
+      "base08": "#94383a",
+      "base09": "#8f5127",
+      "base0A": "#7b6229",
+      "base0B": "#277152",
+      "base0C": "#27616e",
+      "base0D": "#1c5ca3",
+      "base0E": "#564695",
+      "base0F": "#453a75"
+    }
+  },
+  {
+    "id": "monet-wisteria",
+    "slug": "monet_wisteria",
+    "num": "14",
+    "group": "clear_masterpiece",
+    "artist": "莫奈",
+    "work": "吉维尼紫藤 · 1925",
+    "name": "莫奈 · 清昼紫藤",
+    "en": "Monet · Clear Wisteria",
+    "vibe": "清透珍珠淡紫白底（绝不发暗）+ 深靛紫墨锐字，配晶莹紫藤花色与嫩荷绿",
+    "temp": "珍珠紫白",
+    "type": "light",
+    "primaryHex": "#5b47bb",
+    "secondaryHex": "#297459",
+    "bgHex": "#fbfbff",
+    "fgHex": "#161525",
+    "contrastFg": 17.4,
+    "contrastPri": 6.6,
+    "base30": {
+      "black": "#fbfbff",
+      "one_bg": "#fbfbff",
+      "black2": "#f0f0f7",
+      "darker_black": "#ececf4",
+      "one_bg2": "#f3f3f9",
+      "one_bg3": "#e8e8f0",
+      "lightbg": "#eeeef5",
+      "statusline_bg": "#ececf4",
+      "line": "#dedee3",
+      "grey": "#d4d4d9",
+      "grey_fg": "#60606d",
+      "grey_fg2": "#50505e",
+      "light_grey": "#3a3a48",
+      "white": "#161525",
+      "blue": "#5b47bb",
+      "nord_blue": "#655daf",
+      "folder_bg": "#5b47bb",
+      "pmenu_bg": "#ececf4",
+      "red": "#94383a",
+      "orange": "#8f5127",
+      "yellow": "#7b6229",
+      "green": "#297459",
+      "teal": "#26605a",
+      "cyan": "#27616e",
+      "purple": "#6e3c85",
+      "pink": "#8a3969",
+      "vibrant_green": "#297459",
+      "sun": "#846e3e",
+      "dark_purple": "#583369",
+      "baby_pink": "#713b5a"
+    },
+    "base16": {
+      "base00": "#fbfbff",
+      "base01": "#f0f0f7",
+      "base02": "#ececf4",
+      "base03": "#60606d",
+      "base04": "#50505e",
+      "base05": "#161525",
+      "base06": "#131121",
+      "base07": "#100f1f",
+      "base08": "#94383a",
+      "base09": "#8f5127",
+      "base0A": "#7b6229",
+      "base0B": "#297459",
+      "base0C": "#27616e",
+      "base0D": "#5b47bb",
+      "base0E": "#6e3c85",
+      "base0F": "#583369"
+    }
+  },
+  {
+    "id": "hockney-azure",
+    "slug": "hockney_azure",
+    "num": "15",
+    "group": "clear_masterpiece",
+    "artist": "大卫·霍克尼",
+    "work": "加州碧海晴光 · 1967",
+    "name": "霍克尼 · 碧海白墙",
+    "en": "Hockney · Azure Wall",
+    "vibe": "洁净海风白墙（零护眼黄）+ 锐利深海青黑字，配透亮碧海松石与阳光橘红",
+    "temp": "海风亮白墙",
+    "type": "light",
+    "primaryHex": "#236f82",
+    "secondaryHex": "#b64026",
+    "bgHex": "#f8fcfc",
+    "fgHex": "#0f1e22",
+    "contrastFg": 16.5,
+    "contrastPri": 5.5,
+    "base30": {
+      "black": "#f8fcfc",
+      "one_bg": "#f8fcfc",
+      "black2": "#eaf2f3",
+      "darker_black": "#e5efef",
+      "one_bg2": "#edf5f5",
+      "one_bg3": "#e1ebeb",
+      "lightbg": "#e8f0f1",
+      "statusline_bg": "#e5efef",
+      "line": "#d9dfe0",
+      "grey": "#d0d5d6",
+      "grey_fg": "#596467",
+      "grey_fg2": "#485357",
+      "light_grey": "#323e42",
+      "white": "#0f1e22",
+      "blue": "#236f82",
+      "nord_blue": "#307b8f",
+      "folder_bg": "#236f82",
+      "pmenu_bg": "#e5efef",
+      "red": "#94383a",
+      "orange": "#b64026",
+      "yellow": "#7b6229",
+      "green": "#276740",
+      "teal": "#26605a",
+      "cyan": "#276360",
+      "purple": "#564695",
+      "pink": "#8a3969",
+      "vibrant_green": "#276740",
+      "sun": "#846e3e",
+      "dark_purple": "#453a75",
+      "baby_pink": "#713b5a"
+    },
+    "base16": {
+      "base00": "#f8fcfc",
+      "base01": "#eaf2f3",
+      "base02": "#e5efef",
+      "base03": "#596467",
+      "base04": "#485357",
+      "base05": "#0f1e22",
+      "base06": "#0b1a1e",
+      "base07": "#09181c",
+      "base08": "#94383a",
+      "base09": "#b64026",
+      "base0A": "#7b6229",
+      "base0B": "#276740",
+      "base0C": "#276360",
+      "base0D": "#236f82",
+      "base0E": "#564695",
+      "base0F": "#453a75"
+    }
+  },
+  {
+    "id": "okeeffe-crimson",
+    "slug": "okeeffe_crimson",
+    "num": "16",
+    "group": "clear_masterpiece",
+    "artist": "乔治亚·欧姬芙",
+    "work": "玉兰与东方罂粟",
+    "name": "欧姬芙 · 玉兰绯红",
+    "en": "O'Keeffe · Magnolia Crimson",
+    "vibe": "如白玉兰花瓣般清净亮白底 + 极清深梅黑墨字，配通透丝绒绯红与晴空钴蓝",
+    "temp": "玉兰清白",
+    "type": "light",
+    "primaryHex": "#a62454",
+    "secondaryHex": "#2464ab",
+    "bgHex": "#fefbfc",
+    "fgHex": "#1f1319",
+    "contrastFg": 17.5,
+    "contrastPri": 6.8,
+    "base30": {
+      "black": "#fefbfc",
+      "one_bg": "#fefbfc",
+      "black2": "#f5eff2",
+      "darker_black": "#f2ebee",
+      "one_bg2": "#f7f2f5",
+      "one_bg3": "#ede7ea",
+      "lightbg": "#f3edf0",
+      "statusline_bg": "#f2ebee",
+      "line": "#e1dddf",
+      "grey": "#d7d4d5",
+      "grey_fg": "#685f63",
+      "grey_fg2": "#584e52",
+      "light_grey": "#43383d",
+      "white": "#1f1319",
+      "blue": "#a62454",
+      "nord_blue": "#a44662",
+      "folder_bg": "#a62454",
+      "pmenu_bg": "#f2ebee",
+      "red": "#894623",
+      "orange": "#8f5127",
+      "yellow": "#7b6229",
+      "green": "#276740",
+      "teal": "#26605a",
+      "cyan": "#2464ab",
+      "purple": "#564695",
+      "pink": "#7a3f84",
+      "vibrant_green": "#276740",
+      "sun": "#846e3e",
+      "dark_purple": "#453a75",
+      "baby_pink": "#663e6c"
+    },
+    "base16": {
+      "base00": "#fefbfc",
+      "base01": "#f5eff2",
+      "base02": "#f2ebee",
+      "base03": "#685f63",
+      "base04": "#584e52",
+      "base05": "#1f1319",
+      "base06": "#1b1015",
+      "base07": "#190e13",
+      "base08": "#894623",
+      "base09": "#8f5127",
+      "base0A": "#7b6229",
+      "base0B": "#276740",
+      "base0C": "#2464ab",
+      "base0D": "#a62454",
+      "base0E": "#564695",
+      "base0F": "#453a75"
+    }
+  }
+];
+
+(function () {
+  'use strict';
+  const picked = new Set();
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function almaVars(theme) {
+    const p = theme.base30;
+    const isLight = theme.type === 'light';
+    if (!isLight) {
+      return {
+        '--background': p.one_bg, '--foreground': p.white, '--card': p.black2,
+        '--primary': p.blue, '--primary-foreground': p.black, '--secondary': p.one_bg2,
+        '--muted': p.one_bg3, '--muted-foreground': p.white + '99', '--border': p.grey,
+        '--input': p.one_bg2, '--sidebar': p.darker_black, '--sidebar-accent': p.one_bg,
+        '--sidebar-border': p.grey, '--chat-user-bg': p.one_bg2,
+        '--sec-accent': theme.secondaryHex,
+        '--frame-ring': 'rgba(255,255,255,0.09)', '--dot-ring': 'rgba(255,255,255,0.18)'
+      };
+    }
+    return {
+      '--background': p.black, '--foreground': p.white, '--card': p.black,
+      '--primary': p.blue, '--primary-foreground': p.black, '--secondary': p.darker_black,
+      '--muted': p.darker_black, '--muted-foreground': p.grey_fg2, '--border': p.white + '20',
+      '--input': p.darker_black, '--sidebar': p.black, '--sidebar-accent': p.black2,
+      '--sidebar-border': p.white + '20', '--chat-user-bg': p.darker_black,
+      '--sec-accent': theme.secondaryHex,
+      '--frame-ring': 'rgba(0,0,0,0.08)', '--dot-ring': 'rgba(0,0,0,0.14)'
+    };
+  }
+
+  function styleStr(vars) {
+    return Object.entries(vars).map(([k, v]) => k + ':' + v).join(';');
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+  function fallbackCopy(text, label) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(label); } catch (e) {}
+    ta.remove();
+  }
+
+  function buildCard(theme) {
+    const p = theme.base30;
+    const b16 = theme.base16;
+    const vars = almaVars(theme);
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.id = theme.id;
+
+    card.innerHTML = `
+      <span class="pick-badge">✓ 备选</span>
+      <button class="zoom-btn" type="button" title="放大预览">放大</button>
+      <div class="mini-ui" style="${styleStr(vars)}">
+        <div class="m-chrome">
+          <div class="m-lights">
+            <i style="background:${p.red}"></i>
+            <i style="background:${p.yellow}"></i>
+            <i style="background:${p.green}"></i>
+          </div>
+          <span class="m-title">${theme.artist} · ${theme.work}</span>
+        </div>
+        <div class="m-body">
+          <aside class="m-side">
+            <div class="m-brand"><b>A</b>Alma</div>
+            <div class="m-nav on"><i></i>新对话</div>
+            <div class="m-nav"><i></i>项目</div>
+            <div class="m-nav"><i></i>笔记</div>
+            <div class="m-side-sec">最近</div>
+            <div class="m-side-bar" style="width:74%"></div>
+            <div class="m-side-bar" style="width:56%"></div>
+          </aside>
+          <main class="m-main">
+            <div class="m-user">不要发黄，要看字清爽又高级</div>
+            <div class="m-lines">
+              <div class="m-line1">底色<strong>极净零泛黄</strong>，正文锐利通透，</div>
+              <div class="m-line2">名画颜料点亮焦点，阅读轻松不费劲。</div>
+            </div>
+            <div class="m-dots-row">
+              <span class="m-dot" style="background:${theme.primaryHex}" title="主色"></span>
+              <span class="m-dot" style="background:${theme.secondaryHex}" title="第二色"></span>
+              <span class="m-dot-sep">${theme.temp} · ${theme.contrastFg}:1</span>
+              <span class="m-dot-ok">✓</span>
+            </div>
+            <div class="m-code">
+              <div class="m-code-h"><span>theme.ts</span><span>${theme.fgHex}</span></div>
+              <pre><span style="color:${b16.base0E}">const</span> <span style="color:${b16.base0D}">ink</span> = <span style="color:${b16.base0B}">"${theme.fgHex}"</span>;
+<span style="color:${b16.base0E}">const</span> <span style="color:${b16.base0D}">key</span> = <span style="color:${b16.base09}">"${theme.primaryHex}"</span>;</pre>
+            </div>
+            <div class="m-input">
+              <span>输入消息…</span>
+              <span class="m-send">↑</span>
+            </div>
+          </main>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="meta-top">
+          <div class="name-wrap">
+            <span class="num">${theme.num}</span>
+            <span class="cname">${theme.name}</span>
+          </div>
+          <button class="hex-btn" type="button" title="点击复制主色 Hex">
+            <i class="sw" style="background:${theme.primaryHex}"></i>
+            <i class="sw2" style="background:${theme.secondaryHex}"></i>
+            <span>${theme.primaryHex}</span>
+          </button>
+        </div>
+        <p class="vibe">${theme.vibe}</p>
+      </div>
+    `;
+
+    card.querySelector('.hex-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      copyText(theme.primaryHex, '已复制主色 ' + theme.primaryHex);
+    });
+    card.querySelector('.zoom-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(theme);
+    });
+    card.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      openModal(theme);
+    });
+    card.addEventListener('click', () => {
+      if (picked.has(theme.id)) { picked.delete(theme.id); card.classList.remove('picked'); }
+      else { picked.add(theme.id); card.classList.add('picked'); }
+      updateDock();
+    });
+    return card;
+  }
+
+  function updateDock() {
+    const dock = document.getElementById('dock');
+    const txt = document.getElementById('dockText');
+    const list = window.__CANDIDATES__.filter(t => picked.has(t.id));
+    if (!list.length) { dock.classList.remove('show'); return; }
+    txt.innerHTML = '已标记 ' + list.length + ' 套：<span>' + list.map(t => t.num + ' ' + t.name).join('、') + '</span>';
+    dock.classList.add('show');
+  }
+
+  function openModal(theme) {
+    const p = theme.base30;
+    const b16 = theme.base16;
+    const vars = almaVars(theme);
+    document.getElementById('mName').textContent = theme.num + ' ' + theme.name;
+    document.getElementById('mSub').textContent = theme.work + ' · ' + theme.en + ' · ' + theme.temp;
+    document.getElementById('mStage').innerHTML = `
+      <div class="big-ui" style="${styleStr(vars)}">
+        <div class="b-chrome">
+          <div class="b-lights">
+            <i style="background:${p.red}"></i>
+            <i style="background:${p.yellow}"></i>
+            <i style="background:${p.green}"></i>
+          </div>
+          <span>Alma · ${theme.name}</span>
+        </div>
+        <div class="b-body">
+          <aside class="b-side">
+            <div class="b-brand"><b>A</b>Alma</div>
+            <div class="b-nav on"><i></i>新对话</div>
+            <div class="b-nav"><i></i>搜索</div>
+            <div class="b-nav"><i></i>项目工作区</div>
+            <div class="b-sec">最近对话</div>
+            <div class="b-nav"><i></i>清透名画主题</div>
+            <div class="b-nav"><i></i>论文写作润色</div>
+          </aside>
+          <main class="b-main">
+            <div class="b-user">这套「${theme.name}」看久了眼睛舒服吗？字够不够清楚？</div>
+            <div class="b-asst">
+              底色用<strong>${theme.temp} (${theme.bgHex})</strong>，彻底去掉护眼模式发黄感，正文<strong>${theme.fgHex}</strong>达到 <strong>${theme.contrastFg}:1</strong> 清晰度，焦点色 <strong>${theme.primaryHex}</strong> 干净利落。
+              <span class="sub">${theme.vibe}</span>
+            </div>
+            <div class="b-tool">
+              <span class="m-dot" style="background:${theme.primaryHex}"></span>
+              <span class="m-dot" style="background:${theme.secondaryHex}"></span>
+              <span>custom:${theme.slug} · 已同步进 Alma 自定义主题</span>
+              <span class="ok">✓</span>
+            </div>
+            <div class="b-code">
+              <div class="b-code-h">palette.ts</div>
+              <pre><span style="color:${b16.base03}">// ${theme.en}</span>
+<span style="color:${b16.base0E}">export const</span> <span style="color:${b16.base0D}">palette</span> = {
+  surface: <span style="color:${b16.base0B}">"${theme.bgHex}"</span>,
+  ink:     <span style="color:${b16.base0B}">"${theme.fgHex}"</span>,
+  primary: <span style="color:${b16.base0B}">"${theme.primaryHex}"</span>,
+  accent:  <span style="color:${b16.base0B}">"${theme.secondaryHex}"</span>
+};</pre>
+            </div>
+            <div class="b-input">
+              <span>给 Alma 发消息…</span>
+              <span class="b-send">↑</span>
+            </div>
+          </main>
+        </div>
+      </div>
+    `;
+    const sw = [
+      ['底色', theme.bgHex], ['正文', theme.fgHex],
+      ['主色', theme.primaryHex], ['第二色', theme.secondaryHex],
+      ['边框', theme.type === 'dark' ? p.grey : p.white + '20']
+    ];
+    document.getElementById('mSwatches').innerHTML = sw.map(([k, v]) =>
+      `<span class="msw"><i style="background:${v}"></i>${k} ${v}</span>`
+    ).join('');
+    document.getElementById('mStat').textContent = '正文 ' + theme.contrastFg + ':1 · 主色 ' + theme.contrastPri + ':1';
+    document.getElementById('modalBg').classList.add('open');
+  }
+
+  function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+  document.getElementById('mClose').addEventListener('click', closeModal);
+  document.getElementById('modalBg').addEventListener('click', (e) => { if (e.target.id === 'modalBg') closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  document.getElementById('dockClear').addEventListener('click', () => {
+    picked.clear();
+    document.querySelectorAll('.card.picked').forEach(c => c.classList.remove('picked'));
+    updateDock();
+  });
+  document.getElementById('dockCopy').addEventListener('click', () => {
+    const list = window.__CANDIDATES__.filter(t => picked.has(t.id));
+    if (!list.length) return;
+    copyText('留下这几套：' + list.map(t => `${t.num} ${t.name}`).join('、'), '已复制名单');
+  });
+
+  const gDark = document.getElementById('gridDark');
+  const gLight = document.getElementById('gridLight');
+  window.__CANDIDATES__.forEach(t => {
+    const el = buildCard(t);
+    if (t.type === 'dark') gDark.appendChild(el);
+    else gLight.appendChild(el);
+  });
+})();
+</script>
+<script id="dr-tab-retire">(function(){if(typeof location==="undefined"||!location.href)return;function ns(s,isf){var l=String(s||"").toLowerCase();if(!isf)return l;var stp=l.replace(/(?:^|[_.-])20\d{6}(?=$|[_.-])/g,"_").replace(/(?:^|[_.-])(?:v\d+(?:\.\d+)*|rev\d*|final|定稿|修订版?|新版|草稿|初稿|draft)(?=$|[_.-])/gi,"_").replace(/^[_.-]+|[_.-]+$/g,"").replace(/[_.-]{2,}/g,"_");return stp||"_bare_ver_";}var fnRaw="index",parRaw="root";try{var p=decodeURIComponent(location.pathname||"").replace(/\\/g,"/").split("/").filter(Boolean);fnRaw=(p.pop()||"index").replace(/\.html?$/i,"");parRaw=p.pop()||"root";}catch(_e){}var fam=(document.documentElement&&document.documentElement.getAttribute("data-family"))||"";if(!fam)fam=ns(parRaw,false)+"/"+ns(fnRaw,true);var KEY="dr:announce::"+fam,ID=Date.now()+"_"+Math.random().toString(36).slice(2,8),MY_TS=Date.now(),seenOlder={};function pv(fStr){var m=String(fStr||"").match(/(?:^|[_.-])(?:v|rev)(\d+)(?:\.(\d+))?(?:$|[_.-])/i);if(m)return parseInt(m[1],10)*1000+parseInt(m[2]||"0",10)+(/(?:final|定稿)/i.test(String(fStr||""))?500:0);if(/(?:^|[_.-])(?:初稿|草稿|draft)(?:$|[_.-])/i.test(String(fStr||"")))return -100;if(/(?:^|[_.-])(?:final|定稿)(?:$|[_.-])/i.test(String(fStr||"")))return 900000;return 0;}var MY_VER=pv(fnRaw);function hasSt(s0){if(!s0)return false;if(s0.ann&&s0.ann.length)return true;if((s0.score&&String(s0.score).trim())||(s0.sc&&String(s0.sc).trim()))return true;if(s0.todo){for(var tk in s0.todo){if(Object.prototype.hasOwnProperty.call(s0.todo,tk)&&s0.todo[tk])return true;}}if(s0.mine){for(var mk in s0.mine){if(Object.prototype.hasOwnProperty.call(s0.mine,mk)&&s0.mine[mk]&&s0.mine[mk].length)return true;}}return false;}function busy(same){if(window.__DR_PINNED)return true;var ab=document.getElementById("askbox"),af=document.getElementById("askFloat");if(ab){var cs=typeof getComputedStyle==="function"?getComputedStyle(ab):ab.style;if(!cs||(cs.display!=="none"&&cs.visibility!=="hidden"))return true;}if(af&&af.classList&&af.classList.contains("on"))return true;var ins=document.querySelectorAll("textarea,input[type=text],input:not([type])");for(var i=0;i<ins.length;i++){var el=ins[i];if(el.id==="who"||el.id==="copyta"||el.readOnly||el.disabled)continue;if(el.value&&el.value.trim())return true;}if(!same&&window.__T&&hasSt(window.__T.st))return true;return false;}function markStale(){if(document.title.indexOf("[已过期]")!==0)document.title="[已过期] "+document.title;if(!document.getElementById("drStaleBar")&&document.body){var b=document.createElement("div");b.id="drStaleBar";b.style.cssText="position:relative;z-index:55;background:#8b2635;color:#fff;padding:6px 16px;font:600 13px/1.4 system-ui,sans-serif;text-align:center";b.textContent="⚠️ 本课题已有新版报告在新标签页打开（本页因已钉住、含未保存批注或浏览器限制未自动关闭） ";var xb=document.createElement("button");xb.type="button";xb.textContent="✕ 关闭提示";xb.style.cssText="margin-left:10px;padding:1px 8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:10px;cursor:pointer;font:12px inherit";xb.onclick=function(){if(b.parentNode)b.parentNode.removeChild(b);};b.appendChild(xb);if(document.body.firstChild)document.body.insertBefore(b,document.body.firstChild);else document.body.appendChild(b);}}var bc=null,msg=JSON.stringify({id:ID,fam:fam,ver:MY_VER,url:location.href,ts:MY_TS});function sendMine(){try{localStorage.setItem(KEY,msg);}catch(_e){}try{if(bc)bc.postMessage(msg);}catch(_e){}}function onMsg(raw){try{var m=typeof raw==="string"?JSON.parse(raw):raw;if(!m||m.id===ID||m.fam!==fam)return;var mv=Number(m.ver||0);if((MY_VER>0&&mv<MY_VER)||(MY_VER===0&&mv<0)){if(!seenOlder[m.id]){seenOlder[m.id]=1;sendMine();}return;}if(mv===MY_VER&&m.ts&&(Number(m.ts)<MY_TS||(Number(m.ts)===MY_TS&&String(m.id)<ID)))return;var same=(String(m.url||"").split("#")[0]===String(location.href||"").split("#")[0]);if(busy(same)){markStale();return;}try{window.close();}catch(_e){}setTimeout(markStale,600);}catch(_e){}}window.addEventListener("storage",function(e){if(e&&e.key===KEY&&e.newValue)onMsg(e.newValue);});try{if(typeof BroadcastChannel==="function"){bc=new BroadcastChannel("dr:announce");bc.onmessage=function(e){if(e&&e.data)onMsg(e.data);};}}catch(_e){}sendMine();document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;if(!a)return;var h=a.getAttribute("href");if(!h||h==="#")return;var rid=h.slice(1),did=rid;try{did=decodeURIComponent(rid);}catch(_e){}var t=document.getElementById(did)||document.getElementById(rid);if(!t)return;ev.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"});if(typeof history!=="undefined"&&history.replaceState){try{history.replaceState(null,"",h);}catch(_e){}}});})();</script></body>
+</html>

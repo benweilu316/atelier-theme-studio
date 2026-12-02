@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alma 主题助手</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --acc:#8b9cf1; --acc2:#56d1cc;
+  --page-bg:#0d1018; --panel-bg:#151923; --panel-hi:#1f2433;
+  --ink:#d8dff3; --dim:rgba(216,223,243,.66); --faint:rgba(216,223,243,.44);
+  --stroke:rgba(216,223,243,.13); --stroke-soft:rgba(216,223,243,.08);
+  --field-bg:rgba(0,0,0,.24); --field-focus:rgba(0,0,0,.38);
+  --btn-bg:rgba(255,255,255,.06); --btn-hover:rgba(255,255,255,.12);
+  --card-bg:rgba(255,255,255,.028); --card-hover:rgba(255,255,255,.075);
+  --pri-bg:#8b9cf1; --pri-fg:#0b0e16;
+  --shadow:0 18px 46px rgba(0,0,0,.40);
+  --inset-hi:rgba(255,255,255,.11); --sheen:rgba(255,255,255,.05);
+  --orb-op:.17; --r:18px;
+}
+body.is-light{
+  --stroke:rgba(30,36,48,.14); --stroke-soft:rgba(30,36,48,.085);
+  --field-bg:rgba(0,0,0,.045); --field-focus:rgba(0,0,0,.075);
+  --btn-bg:rgba(0,0,0,.045); --btn-hover:rgba(0,0,0,.095);
+  --card-bg:rgba(255,255,255,.46); --card-hover:rgba(255,255,255,.78);
+  --shadow:0 14px 36px rgba(24,28,36,.08);
+  --inset-hi:rgba(255,255,255,.85); --sheen:rgba(255,255,255,.32);
+  --orb-op:.12;
+}
+html,body{height:100%}
+body{
+  margin:0; background:var(--page-bg); color:var(--ink);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.018'/></svg>");
+  font:13px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,-apple-system,sans-serif;
+  overflow:auto;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .3s ease,color .26s ease;
+}
+.orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbs span{position:absolute;border-radius:50%;filter:blur(120px);opacity:var(--orb-op);transition:background .5s ease,opacity .3s ease}
+.o1{width:48vw;height:48vw;left:-14vw;top:-18vw;background:radial-gradient(circle,var(--acc),transparent 68%)}
+.o2{width:40vw;height:40vw;right:-10vw;top:8vh;background:radial-gradient(circle,var(--acc2),transparent 70%);opacity:calc(var(--orb-op)*.75)}
+.o3{display:none}
+.app{position:relative;z-index:1;height:100vh;min-width:1240px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:12px 14px 14px}
+.glass{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--panel-hi) calc(var(--glassA,.115)*100% + 66%),transparent),color-mix(in srgb,var(--panel-bg) calc(var(--glassA,.115)*100% + 76%),transparent));
+  -webkit-backdrop-filter:blur(var(--blur,22px)) saturate(var(--sat,145%));
+  backdrop-filter:blur(var(--blur,22px)) saturate(var(--sat,145%));
+  border:1px solid var(--stroke);
+  border-radius:var(--r);
+  box-shadow:var(--shadow), inset 0 1px 0 var(--inset-hi);
+  position:relative;
+  transition:background .3s ease,border-color .26s ease,box-shadow .26s ease;
+}
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,var(--sheen),transparent 36%);
+}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 16px;height:62px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:17px;
+  color:var(--pri-fg); background:var(--pri-bg);
+  box-shadow:0 6px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.32);
+  transition:background .28s ease,color .28s ease;
+}
+.title{font-size:15px;font-weight:650;letter-spacing:.2px;color:var(--ink)}
+.sub{font-size:11px;color:var(--dim);margin-top:1px}
+.spacer{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:11px;
+  background:var(--btn-bg);border:1px solid var(--stroke);font-size:11.5px;color:var(--dim);
+  cursor:pointer;transition:.18s;
+}
+.chip:hover{background:var(--btn-hover);color:var(--ink)}
+.chip b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.6)}
+.dot.off{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.6)}
+.cols{display:grid;grid-template-columns:284px minmax(430px,1fr) 570px;gap:12px;min-height:0}
+.col{overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.col-h{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;flex:none}
+.col-h h2{margin:0;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);font-weight:650}
+.col-b{overflow:auto;padding:0 14px 14px;flex:1;min-height:0}
+.col-b::-webkit-scrollbar{width:9px}
+.col-b::-webkit-scrollbar-thumb{background:var(--stroke);border-radius:9px;border:2px solid transparent;background-clip:padding-box}
+.col-b::-webkit-scrollbar-thumb:hover{background:var(--faint);background-clip:padding-box}
+.btn{
+  border:1px solid var(--stroke);background:var(--btn-bg);color:var(--ink);
+  height:32px;padding:0 13px;border-radius:10px;font-size:12.5px;cursor:pointer;transition:.16s;
+  font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn:hover{background:var(--btn-hover);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{
+  background:var(--pri-bg);
+  color:var(--pri-fg);font-weight:700;border-color:transparent;
+  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn.danger{color:#e0525c;border-color:rgba(224,82,92,.35)}
+.btn.danger:hover{background:rgba(224,82,92,.14)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.search{
+  width:100%;padding:8px 11px;border-radius:10px;border:1px solid var(--stroke);
+  background:var(--field-bg);color:var(--ink);font-size:12.5px;font-family:inherit;outline:none;
+}
+.search::placeholder,.field input::placeholder{color:var(--faint)}
+.search:focus{border-color:var(--acc);background:var(--field-focus)}
+.tabs{display:flex;gap:4px;padding:3px;background:var(--field-bg);border-radius:11px;border:1px solid var(--stroke-soft)}
+.tabs button{
+  border:0;background:transparent;color:var(--dim);padding:5px 10px;border-radius:8px;
+  font-size:11.5px;cursor:pointer;font-family:inherit;transition:.16s;
+}
+.tabs button.on{background:var(--btn-hover);color:var(--ink);font-weight:600}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcard{
+  border:1px solid var(--stroke-soft);border-radius:11px;padding:9px 9px 8px;cursor:pointer;
+  background:var(--card-bg);transition:background .16s,border-color .16s,transform .16s;position:relative;overflow:hidden;
+}
+.pcard:hover{background:var(--card-hover);border-color:var(--stroke);transform:translateY(-1px)}
+.pcard.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+.mini{position:relative;height:52px;border-radius:8px;overflow:hidden;margin-bottom:7px;
+  box-shadow:inset 0 0 0 1px var(--stroke-soft)}
+.mini .mb{position:absolute;inset:0}
+.mini .ms{position:absolute;left:0;top:0;bottom:0;width:27%;border-right:1px solid}
+.mini .mt{position:absolute;left:33%;top:11px;height:3.5px;width:48%;border-radius:2px;opacity:.92}
+.mini .mt2{position:absolute;left:33%;top:19px;height:3px;width:33%;border-radius:2px;opacity:.48}
+.mini .md{position:absolute;left:33%;bottom:11px;width:11px;height:11px;border-radius:50%}
+.mini .md2{position:absolute;left:calc(33% + 16px);bottom:11px;width:11px;height:11px;border-radius:50%;opacity:.9}
+.pcard .vibe{font-size:10px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .sw{display:flex;gap:3px;margin-bottom:6px}
+.pcard .sw i{width:100%;height:15px;border-radius:3px;display:block}
+.pcard .nm{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:500;margin-top:1px}
+.pcard .tag{position:absolute;top:5px;right:5px;width:4px;height:4px;border-radius:50%;background:var(--faint);font-size:0;color:transparent}
+.mode-row{display:flex;align-items:center;gap:8px;padding:0 0 10px;flex:none}
+.roles{display:flex;flex-direction:column;gap:5px}
+.grp-title{
+  font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);
+  margin:12px 0 6px;font-weight:600;display:flex;align-items:center;gap:8px;
+}
+.grp-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--stroke),transparent)}
+.row{display:flex;align-items:center;gap:9px;padding:4px 6px;border-radius:9px;transition:.14s}
+.row:hover{background:var(--btn-bg)}
+input[type=color]{
+  -webkit-appearance:none;appearance:none;width:26px;height:26px;padding:0;border:1px solid var(--stroke);
+  border-radius:8px;background:transparent;cursor:pointer;flex:none;overflow:hidden;
+}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.hexin{
+  width:82px;flex:none;background:var(--field-bg);border:1px solid transparent;border-radius:7px;
+  color:var(--ink);font:11.5px ui-monospace,Menlo,Consolas,monospace;padding:4px 6px;outline:none;
+  letter-spacing:.2px;font-variant-numeric:tabular-nums;text-transform:lowercase;transition:.14s;
+}
+.hexin:focus{border-color:var(--acc);background:var(--field-focus)}
+.row .lab{flex:1;min-width:0}
+.row .lab b{font-size:11.5px;font-weight:600;display:block;color:var(--ink)}
+.row .lab span{font-size:10.5px;color:var(--faint);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.base16{margin-top:14px;border-top:1px solid var(--stroke-soft);padding-top:10px}
+details.base16 summary{cursor:pointer;font-size:11.5px;color:var(--dim);list-style:none;display:flex;align-items:center;gap:6px;padding:4px 0}
+details.base16 summary::-webkit-details-marker{display:none}
+details.base16 summary::before{content:"▸";transition:.2s;font-size:10px;color:var(--faint)}
+details.base16[open] summary::before{transform:rotate(90deg)}
+.actions{display:flex;align-items:center;gap:10px;padding:11px 16px;flex:none}
+.field{display:flex;align-items:center;gap:8px}
+.field label{font-size:11px;color:var(--faint);letter-spacing:.6px}
+.field input{
+  width:170px;padding:8px 11px;border-radius:10px;border:1px solid var(--stroke);
+  background:var(--field-bg);color:var(--ink);font-size:12.5px;font-family:inherit;outline:none;
+}
+.field input:focus{border-color:var(--acc)}
+.seg{display:flex;gap:3px;padding:3px;background:var(--field-bg);border-radius:11px;border:1px solid var(--stroke-soft)}
+.seg button{
+  border:0;background:transparent;color:var(--dim);padding:6px 12px;border-radius:8px;font-size:12px;
+  cursor:pointer;font-family:inherit;transition:.16s;
+}
+.seg button.on{background:var(--btn-hover);color:var(--ink);font-weight:600}
+.toasts{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:50;align-items:center}
+.toast{
+  padding:10px 16px;border-radius:12px;font-size:12.5px;
+  background:var(--panel-bg);border:1px solid var(--stroke);color:var(--ink);
+  box-shadow:var(--shadow);animation:pop .24s ease;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);max-width:520px;
+}
+.toast.ok{border-color:rgba(74,222,128,.45)}
+.toast.err{border-color:rgba(248,113,113,.5)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.modal-wrap{position:fixed;inset:0;background:rgba(4,5,10,.52);z-index:60;display:none;place-items:center;padding:40px}
+.modal-wrap.on{display:grid}
+.modal{width:min(700px,92vw);max-height:78vh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.modal .mh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--stroke-soft)}
+.modal .mh h3{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.modal .mb{overflow:auto;padding:14px 18px}
+.bk{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;transition:.14s}
+.bk:hover{background:var(--btn-bg)}
+.bk .t{flex:1;font-size:12px;color:var(--ink)}
+.bk .t small{display:block;color:var(--faint);font-size:10.5px;margin-top:2px}
+
+/* 外观面板 */
+.look{position:fixed;right:16px;top:74px;width:250px;padding:14px 15px;z-index:40;display:none}
+.look.on{display:block}
+.look h4{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--ink)}
+.look .lf{margin-bottom:11px}
+.look .lf label{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:5px}
+.look input[type=range]{width:100%;height:3px;-webkit-appearance:none;background:var(--stroke);border-radius:3px;outline:none}
+.look input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--acc);box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer}
+.look .presets{display:flex;gap:6px;margin-top:4px}
+.look .presets button{flex:1;padding:5px 0;font-size:10.5px}
+
+/* ============ Alma 预览窗 ============ */
+.mock{--m-bg:#111;--m-fg:#eee;width:100%;height:100%;display:flex;flex-direction:column;
+  background:var(--m-bg);color:var(--m-fg);font-size:11.5px;position:relative;overflow:hidden}
+.mock .chrome{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--sidebar);
+  border-bottom:1px solid var(--border);flex:none;color:var(--foreground)}
+.mock .lights{display:flex;gap:5px}
+.mock .lights i{width:9px;height:9px;border-radius:50%;display:block}
+.mock .chrome .t{font-size:10.5px;color:var(--muted-foreground)}
+.mock .body2{flex:1;display:flex;min-height:0}
+.mock .side{width:132px;flex:none;background:var(--sidebar);border-right:1px solid var(--sidebar-border);
+  display:flex;flex-direction:column;padding:8px 8px;gap:2px}
+.mock .side .brand{display:flex;align-items:center;gap:6px;padding:3px 4px 9px;font-weight:700;font-size:11.5px;color:var(--foreground)}
+.mock .side .brand b{width:15px;height:15px;border-radius:5px;background:var(--primary);color:var(--primary-foreground);
+  display:grid;place-items:center;font-size:9px}
+.mock .nav{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;color:var(--muted-foreground);font-size:10.5px}
+.mock .nav.on{background:var(--sidebar-accent);color:var(--foreground)}
+.mock .nav i{width:9px;height:9px;border-radius:2px;background:currentColor;opacity:.75;display:block;flex:none}
+.mock .side .sec{font-size:9px;letter-spacing:.8px;color:color-mix(in srgb,var(--muted-foreground) 80%,transparent);padding:9px 6px 3px;text-transform:uppercase}
+.mock .main2{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--background)}
+.mock .head{display:flex;align-items:center;gap:7px;padding:7px 11px;border-bottom:1px solid var(--border);flex:none}
+.mock .head .h1{font-weight:600;font-size:11.5px;color:var(--foreground)}
+.mock .head .pill{margin-left:auto;font-size:9px;padding:2px 6px;border-radius:5px;background:var(--muted);color:var(--muted-foreground)}
+.mock .thread{flex:1;overflow:hidden;padding:11px 12px;display:flex;flex-direction:column;gap:9px}
+.mock .user{align-self:flex-end;max-width:82%;background:var(--chat-user-bg);border:1px solid var(--border);
+  border-radius:11px 11px 4px 11px;padding:7px 10px;font-size:11px;line-height:1.55;color:var(--foreground)}
+.mock .asst{max-width:94%;font-size:11px;line-height:1.62;color:var(--foreground)}
+.mock .asst b{color:var(--primary)}
+.mock .tool{align-self:flex-start;width:94%;background:var(--card);border:1px solid var(--border);border-radius:9px;
+  padding:7px 9px;font-size:10px;color:var(--muted-foreground);display:flex;align-items:center;gap:7px}
+.mock .tool .st{margin-left:auto;color:var(--accent);font-size:9.5px;font-weight:700}
+.mock .tool .ic{width:11px;height:11px;border-radius:3px;background:var(--primary);opacity:.85;flex:none}
+.mock .codeblk{width:94%;background:var(--card);border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.mock .codeblk .cb-h{display:flex;gap:6px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--border);
+  font-size:9.5px;color:var(--muted-foreground);background:var(--muted)}
+.mock .codeblk pre{margin:0;padding:8px 9px;font:10px/1.65 ui-monospace,Consolas,monospace;overflow:hidden}
+.mock .composer{margin:0 11px 10px;border:1px solid var(--border);background:var(--input);border-radius:11px;
+  padding:7px 8px;display:flex;align-items:center;gap:8px;flex:none}
+.mock .composer .ph{flex:1;color:var(--muted-foreground);font-size:10.5px}
+.mock .composer .send{width:20px;height:20px;border-radius:6px;background:var(--primary);color:var(--primary-foreground);
+  display:grid;place-items:center;font-size:11px;font-weight:800}
+.mock .fmtabs{display:flex;gap:5px;margin-bottom:3px}
+.mock .fmtabs s{width:16px;height:16px;border-radius:5px;display:block;text-decoration:none}
+/* 设置页预览 */
+.mock .settings{flex:1;display:flex;min-height:0;background:var(--background)}
+.mock .setnav{width:118px;flex:none;background:var(--sidebar);border-right:1px solid var(--sidebar-border);padding:9px 7px;font-size:10px}
+.mock .setnav .it{padding:4.5px 7px;border-radius:6px;color:var(--muted-foreground);margin-bottom:2px}
+.mock .setnav .it.on{background:var(--sidebar-accent);color:var(--foreground);font-weight:600}
+.mock .setmain{flex:1;padding:11px 13px;overflow:hidden}
+.mock .setmain .ttl{font-size:12.5px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.mock .sect{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:9px}
+.mock .sect .st{font-size:11px;font-weight:600;margin-bottom:2px}
+.mock .sect .sd{font-size:9.5px;color:var(--muted-foreground);margin-bottom:8px}
+.mock .tcard{width:96px;border:1px solid var(--border);border-radius:9px;padding:7px;background:var(--background)}
+.mock .tcard .sw{display:flex;gap:3px;margin-bottom:5px}
+.mock .tcard .sw i{flex:1;height:9px;border-radius:2px;display:block}
+.mock .tcard .nm{font-size:9.5px;color:var(--foreground)}
+.mock .tcard .ops{display:flex;gap:6px;margin-top:4px;font-size:9px;color:var(--muted-foreground)}
+.mock .btnrow{display:flex;gap:6px;flex-wrap:wrap}
+.mock .btnrow u{text-decoration:none;font-size:9.5px;padding:3px 8px;border-radius:6px;border:1px solid var(--border);
+  background:var(--secondary);color:var(--foreground)}
+.mock .btnrow u.pri{background:var(--primary);color:var(--primary-foreground);border-color:transparent;font-weight:700}
+/* 代码页预览 */
+.mock .codepane{flex:1;display:flex;min-height:0;background:var(--background)}
+.mock .linebar{width:34px;flex:none;text-align:right;padding:10px 7px 10px 0;color:var(--muted-foreground);
+  font:10px/1.72 ui-monospace,Consolas,monospace;border-right:1px solid var(--border);background:var(--sidebar)}
+.mock .codetext{flex:1;padding:10px 11px;font:10px/1.72 ui-monospace,Consolas,monospace;white-space:pre;overflow:hidden}
+/* VS Code 工作台预览 */
+.mock .vsc-body{flex:1;display:flex;min-height:0}
+.mock .vsc-act{width:28px;flex:none;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:10px;border-right:1px solid}
+.mock .vsc-act i{width:13px;height:13px;border-radius:3px;display:block;opacity:.45;background:currentColor}
+.mock .vsc-act i.on{opacity:1;box-shadow:-7px 0 0 0 var(--vsc-pri)}
+.mock .vsc-exp{width:112px;flex:none;border-right:1px solid;padding:7px 6px;display:flex;flex-direction:column;gap:2px;font-size:10px}
+.mock .vsc-exp .xh{font-size:8.5px;letter-spacing:.9px;text-transform:uppercase;padding:2px 5px 5px;opacity:.75}
+.mock .vsc-exp .xf{padding:3.5px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .vsc-right{flex:1;display:flex;flex-direction:column;min-width:0}
+.mock .vsc-tabs{display:flex;align-items:stretch;height:25px;border-bottom:1px solid;flex:none}
+.mock .vsc-tab{padding:0 10px;font-size:10px;display:flex;align-items:center;gap:5px;border-right:1px solid}
+.mock .vsc-tab.on{border-top:2px solid var(--vsc-pri);font-weight:600}
+.mock .vsc-ed{flex:1;display:flex;min-height:0;overflow:hidden}
+.mock .vsc-gut{width:28px;flex:none;text-align:right;padding:8px 6px 8px 0;font:9.5px/1.68 ui-monospace,Consolas,monospace}
+.mock .vsc-code{flex:1;padding:8px 9px;font:9.5px/1.68 ui-monospace,Consolas,monospace;white-space:pre;overflow:hidden}
+.mock .vsc-term{height:68px;flex:none;border-top:1px solid;padding:5px 10px;font:9.5px/1.55 ui-monospace,Consolas,monospace;overflow:hidden}
+.mock .vsc-term-h{font-size:8.5px;letter-spacing:.7px;margin-bottom:3px;display:flex;gap:10px}
+.mock .vsc-stat{height:20px;flex:none;border-top:1px solid;display:flex;align-items:center;padding:0 9px;gap:10px;font-size:9.5px}
+.mock .vsc-badge{padding:1px 6px;border-radius:3px;font-weight:700;font-size:9px}
+/* VS Code 导出弹窗卡片 */
+.vsc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.vsc-card{border:1px solid var(--stroke);background:var(--card-bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.vsc-card b{font-size:12.5px;color:var(--ink)}
+.vsc-card p{margin:0;font-size:11px;line-height:1.55;color:var(--dim);flex:1}
+.vsc-card .btn{align-self:flex-start;margin-top:4px}
+.vsc-note{font-size:11px;line-height:1.7;color:var(--faint);border-top:1px solid var(--stroke-soft);padding-top:10px}
+.vsc-note code{font-family:ui-monospace,Consolas,monospace;background:var(--field-bg);padding:1px 5px;border-radius:4px;color:var(--ink)}
+/* 果冻质感 */
+.mock.jelly .side,.mock.jelly .chrome,.mock.jelly .composer,.mock.jelly .sect,.mock.jelly .tool,.mock.jelly .codeblk{
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+}
+.mock.jelly .side{background:color-mix(in srgb,var(--sidebar) 72%,transparent);box-shadow:inset -1px 0 0 rgba(255,255,255,.14)}
+.mock.jelly .chrome{background:color-mix(in srgb,var(--sidebar) 70%,transparent);box-shadow:inset 0 -1px 0 rgba(255,255,255,.1)}
+.mock.jelly .side,.mock.jelly .sect,.mock.jelly .tool,.mock.jelly .codeblk,.mock.jelly .composer{
+  border-color:rgba(255,255,255,.2)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06);
+}
+</style>
+</head>
+<body>
+<div class="orbs"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
+<div class="app">
+  <header class="glass topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <div class="title">Alma 主题助手</div>
+        <div class="sub" id="connLine">正在连接 Alma…</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="chips" id="activeChips"></div>
+    <button class="btn ghost" id="btnLook">外观</button>
+    <button class="btn ghost" id="btnBackups">备份与回滚</button>
+  </header>
+
+  <main class="cols">
+    <section class="glass col">
+      <div class="col-h">
+        <h2>主题来源</h2>
+        <div class="spacer" style="flex:1"></div>
+        <div class="tabs" id="srcTabs">
+          <button data-t="art" class="on">画作</button>
+          <button data-t="curated">精选</button>
+          <button data-t="builtin">全部</button>
+          <button data-t="custom">我的</button>
+        </div>
+      </div>
+      <div style="padding:0 14px 10px"><input class="search" id="search" placeholder="搜索主题…"></div>
+      <div class="col-b"><div class="pgrid" id="pgrid"></div></div>
+    </section>
+
+    <section class="glass col">
+      <div class="col-h">
+        <h2>调色</h2>
+        <div class="spacer" style="flex:1"></div>
+        <div class="tabs" id="modeTabs">
+          <button data-m="simple" class="on">简单</button>
+          <button data-m="advanced">高级</button>
+        </div>
+      </div>
+      <div class="col-b">
+        <div id="simplePane">
+          <div class="grp-title">四个核心色</div>
+          <div class="roles" id="simpleRoles"></div>
+          <div class="grp-title">快速起点</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="quickPresets"></div>
+          <p style="font-size:11px;color:var(--faint);line-height:1.75;margin:14px 2px 0">
+            按 OKLCH 感知均匀色阶推导：明度等步长、色相恒定、强调色彩度取各自上限的同一比例，
+            状态色自动与主色拉开距离。想抠细节就切「高级」，手改过的色不会被覆盖。
+          </p>
+        </div>
+        <div id="advPane" style="display:none">
+          <div class="mode-row">
+            <button class="btn" id="btnLadder">按背景重建明暗阶</button>
+            <button class="btn" id="btnRandom">随机强调色</button>
+            <div class="spacer" style="flex:1"></div>
+            <span style="font-size:11px;color:var(--faint)" id="basedOnLine"></span>
+          </div>
+          <div id="advGroups"></div>
+          <details class="base16" id="b16">
+            <summary>代码高亮底（base16 · 16 色）</summary>
+            <div class="roles" id="b16Roles" style="margin-top:8px"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass col">
+      <div class="col-h">
+        <h2>预览</h2>
+        <div class="spacer" style="flex:1"></div>
+        <div class="tabs" id="viewTabs">
+          <button data-v="chat" class="on">对话</button>
+          <button data-v="settings">设置</button>
+          <button data-v="code">代码</button>
+          <button data-v="vscode">VS Code</button>
+        </div>
+        <button class="btn ghost" id="btnJelly">果冻</button>
+      </div>
+      <div class="col-b" style="padding:0 14px 10px;display:flex;flex-direction:column;gap:8px">
+        <div id="mockWrap" style="flex:1;min-height:0;border-radius:16px;overflow:hidden;border:1px solid var(--stroke);box-shadow:var(--shadow)"></div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--faint)">
+          <span id="contrastLine">—</span>
+          <div class="spacer" style="flex:1"></div>
+          <span id="swatchStrip" style="display:flex;gap:3px"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass actions">
+    <div class="field"><label>主题名</label><input id="displayName" placeholder="My Theme"></div>
+    <div class="seg" id="typeSeg"><button data-v="dark" class="on">深色</button><button data-v="light">浅色</button></div>
+    <div class="spacer" style="flex:1"></div>
+    <span id="editingHint" style="font-size:11px;color:var(--faint)"></span>
+    <button class="btn" id="btnVSCode">VS Code</button>
+    <button class="btn" id="btnExport">导出 JSON</button>
+    <button class="btn" id="btnCopy">复制发给 Alma</button>
+    <button class="btn" id="btnSave">只保存</button>
+    <button class="btn primary" id="btnApply">保存并应用</button>
+  </footer>
+</div>
+<div class="glass look" id="lookPanel">
+  <h4>界面质感</h4>
+  <div class="lf"><label>模糊 <span id="vBlur">26px</span></label><input type="range" id="sBlur" min="0" max="48" value="26"></div>
+  <div class="lf"><label>通透 <span id="vAlpha">11%</span></label><input type="range" id="sAlpha" min="2" max="24" value="11"></div>
+  <div class="lf"><label>圆角 <span id="vRadius">20px</span></label><input type="range" id="sRadius" min="6" max="30" value="20"></div>
+  <div class="lf"><label>饱和度 <span id="vSat">170%</span></label><input type="range" id="sSat" min="100" max="220" value="170"></div>
+  <div class="presets">
+    <button class="btn" data-look="glass">果冻</button>
+    <button class="btn" data-look="matte">哑光</button>
+    <button class="btn" data-look="flat">扁平</button>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<div class="modal-wrap" id="modalWrap"><div class="glass modal"><div class="mh"><h3 id="modalTitle">备份</h3><div class="spacer" style="flex:1"></div><button class="btn ghost" id="modalClose">关闭</button></div><div class="mb" id="modalBody"></div></div></div>
+<script src="painting-presets.js"></script>
+<script src="curated-presets.js"></script>
+<script src="palette-engine.js"></script>
+<script src="vscode-exporter.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
