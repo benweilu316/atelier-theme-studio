@@ -1,0 +1,28 @@
+{
+  "id": "alma-atelier-themes",
+  "name": "Alma Atelier Themes · 液态玻璃 × 剑履山河 × 东方雅境",
+  "version": "2.0.0",
+  "description": "28 curated non-solid artistic themes for Alma: Liquid Glass & Crystal Jelly (with #RRGGBBAA translucency & Longhorn gloss), Epic Full-Bleed Donghua Ink ('Jianlv Shanhe'), Traditional Song Porcelain/Dunhuang, and Impasto Oil Paintings.",
+  "author": {
+    "name": "Alma Atelier Community"
+  },
+  "main": "main.js",
+  "engines": {
+    "alma": "^0.1.0"
+  },
+  "type": "theme",
+  "permissions": [],
+  "activationEvents": [
+    "onStartup"
+  ],
+  "keywords": [
+    "alma",
+    "theme",
+    "liquid-glass",
+    "chinese-ink",
+    "guochao",
+    "oil-painting",
+    "dark",
+    "light"
+  ]
+}

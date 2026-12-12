@@ -1,0 +1,198 @@
+[
+  {
+    "id": "lg12_prism_frost",
+    "displayName": "💎 棱镜液态玻璃 · 晨露色散",
+    "type": "light",
+    "chrome": "longhorn",
+    "bgFilename": "lg12_prism_frost.jpg"
+  },
+  {
+    "id": "lg12_peach_jelly",
+    "displayName": "🍑 水晶蜜桃果冻 · 凝脂透光",
+    "type": "light",
+    "chrome": "longhorn",
+    "bgFilename": "lg12_peach_jelly.jpg"
+  },
+  {
+    "id": "lg12_jade_waterdrop",
+    "displayName": "🧊 冰种翡翠露 · 东方液态玉",
+    "type": "light",
+    "chrome": "longhorn",
+    "bgFilename": "lg12_jade_waterdrop.jpg"
+  },
+  {
+    "id": "lg12_obsidian_prism",
+    "displayName": "🌌 黑曜棱镜 · 暗夜液态玻璃",
+    "type": "dark",
+    "chrome": "longhorn",
+    "bgFilename": "lg12_obsidian_prism.jpg"
+  },
+  {
+    "id": "lg12_aurora_jelly",
+    "displayName": "🫧 极光琉璃果冻 · 靛青流光",
+    "type": "dark",
+    "chrome": "longhorn",
+    "bgFilename": "lg12_aurora_jelly.jpg"
+  },
+  {
+    "id": "lg12_amber_crystal",
+    "displayName": "🥃 琥珀晶珀 · 鎏金液态琉璃",
+    "type": "dark",
+    "chrome": "longhorn",
+    "bgFilename": "lg12_amber_crystal.jpg"
+  },
+  {
+    "id": "gf10_jianlv_gold",
+    "displayName": "⚔️ 剑履山河 · 鎏金破墨",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf10_jianlv_gold.jpg"
+  },
+  {
+    "id": "gf10_jianlv_xuansha",
+    "displayName": "⚔️ 剑履山河 · 素宣剑影",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf10_jianlv_xuansha.jpg"
+  },
+  {
+    "id": "gf10_kaihuang_blood",
+    "displayName": "🩸 一剑开皇 · 玄墨朱砂",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf10_kaihuang_blood.jpg"
+  },
+  {
+    "id": "gf10_full_shanshui_ink",
+    "displayName": "🏔️ 万里江山 · 满幅烟云水墨",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf10_full_shanshui_ink.jpg"
+  },
+  {
+    "id": "gf10_full_qinglv_epic",
+    "displayName": "🦚 满屏千里江山 · 泼彩金碧",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf10_full_qinglv_epic.jpg"
+  },
+  {
+    "id": "gf10_full_wushan_scroll",
+    "displayName": "🔥 雾山百妖 · 满幅狂草炽墨",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf10_full_wushan_scroll.jpg"
+  },
+  {
+    "id": "gf10_full_oil_starry_river",
+    "displayName": "🎨 满幅油画 · 沧海星河",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf10_full_oil_starry_river.jpg"
+  },
+  {
+    "id": "gf10_full_oil_clouds_sun",
+    "displayName": "🎨 满幅油画 · 莫奈霞光云海",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf10_full_oil_clouds_sun.jpg"
+  },
+  {
+    "id": "gf9_ink_mist",
+    "displayName": "🏔️ 烟雨江南 · 泼墨宣纸",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf9_ink_mist.jpg"
+  },
+  {
+    "id": "gf9_bamboo_scroll",
+    "displayName": "🎋 徽州墨竹 · 素绢竹影",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf9_bamboo_scroll.jpg"
+  },
+  {
+    "id": "gf9_gold_xuan_paper",
+    "displayName": "📜 撒金冷金笺 · 古法花草纸",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf9_gold_xuan_paper.jpg"
+  },
+  {
+    "id": "gf9_midnight_ink",
+    "displayName": "🌑 松烟夜墨 · 银毫孤峰",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf9_midnight_ink.jpg"
+  },
+  {
+    "id": "gf9_ru_celadon",
+    "displayName": "🏺 汝窑天青 · 雨过开片",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf9_ru_celadon.jpg"
+  },
+  {
+    "id": "gf9_blue_porcelain",
+    "displayName": "🫖 青花瓷韵 · 永宣缠枝",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf9_blue_porcelain.jpg"
+  },
+  {
+    "id": "gf9_dunhuang_fresco",
+    "displayName": "🏜️ 敦煌飞天 · 泥金岩彩",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf9_dunhuang_fresco.jpg"
+  },
+  {
+    "id": "gf9_green_landscape",
+    "displayName": "⛰️ 千里江山 · 石青石绿",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf9_green_landscape.jpg"
+  },
+  {
+    "id": "gf9_wushan_flame",
+    "displayName": "🔥 雾山五行 · 泼墨炽焰",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf9_wushan_flame.jpg"
+  },
+  {
+    "id": "gf9_wushan_frost",
+    "displayName": "🌊 雾山行水 · 沧溟墨浪",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf9_wushan_frost.jpg"
+  },
+  {
+    "id": "gf9_palace_guochao",
+    "displayName": "🦚 宫阙螺钿 · 朱墙国潮",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf9_palace_guochao.jpg"
+  },
+  {
+    "id": "gf9_oil_lotus_mist",
+    "displayName": "🎨 厚涂油画 · 晨雾荷塘",
+    "type": "light",
+    "chrome": "",
+    "bgFilename": "gf9_oil_lotus_mist.jpg"
+  },
+  {
+    "id": "gf9_oil_night_pine",
+    "displayName": "🎨 暗夜油画 · 星涌松崖",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf9_oil_night_pine.jpg"
+  },
+  {
+    "id": "gf9_oil_crimson_gold",
+    "displayName": "🎨 典藏油画 · 暮色丹霞金箔",
+    "type": "dark",
+    "chrome": "",
+    "bgFilename": "gf9_oil_crimson_gold.jpg"
+  }
+]

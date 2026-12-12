@@ -1,9 +1,136 @@
-# Atelier Theme Studio
+# Atelier Theme Studio · v2.0
 
-> **Visual OKLCH & Masterpiece Color Theme Studio for VS Code & Alma**  
-> 一次调色，双端通用 —— 为 **VS Code** 与 **Alma** 打造的可视化 OKLCH 配色工坊，内置 16 套清透名画主题、12 套现代设计主题与 74 套经典基础色板，零第三方依赖，支持单文件离线使用与 `.vsix` 一键安装。
+> **Alma 28 套非纯色高定主题插件（液态玻璃 × 剑履山河 × 东方雅境） + VS Code / Alma 双端 OKLCH 调色工坊**  
+> 一键部署 28 套经过 Alma `75%` 纱幕物理反补偿的高清画境主题，自带离线可拖拽 **Liquid Glass 实时折射试戴工坊**，同时完整保留原有 OKLCH 调色引擎与 VS Code `.vsix` 一键同步能力。
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Alma Plugin](https://img.shields.io/badge/Alma%20Plugin-28%20Curated%20Themes-6ee0ff)](#-%E8%A7%86%E8%A7%89%E9%A2%84%E8%A7%88gallery)
+[![Contrast](https://img.shields.io/badge/WCAG%20AAA-15.8%3A1%20--%2019.1%3A1-52f0b5)](#-%E5%B7%A5%E7%A8%8B%E4%BA%AE%E7%82%B9engineering-highlights)
+[![VS Code + Alma](https://img.shields.io/badge/Targets-Alma%20%7C%20VS%20Code-blueviolet)](#oklch-%E8%B0%83%E8%89%B2%E5%B7%A5%E5%9D%8A%E4%B8%8E-vs-code-%E5%8F%8C%E7%AB%AF%E5%90%8C%E6%AD%A5)
 
 ---
+
+## ✨ v2.0 重磅新增：Alma 非纯色高定主题包（28 套一键部署）
+
+## ✨ 视觉预览（Gallery）
+
+### 💎 卷一 · 液态玻璃 & 水晶果冻（Liquid Glass & Crystal Jelly · 6 套）
+结合原生 GPU `BackdropBlur` 毛玻璃 + `#RRGGBBAA` 8 位半透明玻璃浮层 + `chrome: "longhorn"` 立体水晶控件 + 棱镜色散光学流光背景。
+
+![Liquid Glass & Crystal Jelly](docs/preview_liquid_glass.jpg)
+
+### ⚔️ 卷二 · 剑履山河 & 满幅史诗画卷（100% Full-Bleed Epic · 8 套）
+100% 满屏作画、零纯色空洞：灵感源自国漫《牧神记》剑履山河水墨特效、《雾山五行》狂草泼墨、北宋巨幅山水与满幅厚涂刮刀油画。
+
+![Jianlv Shanhe & Full-Bleed Epic](docs/preview_jianlv_epic.jpg)
+
+### 🏔️ 卷三 & 卷四 · 写意水墨 / 手工花草纸 / 宋韵瓷器 / 敦煌 / 非遗螺钿 / 厚涂油画（14 套）
+
+| 浅色雅韵（7 套） | 深色沉浸（7 套） |
+| :---: | :---: |
+| ![Oriental Light](docs/preview_guofeng_light.jpg) | ![Oriental Dark](docs/preview_guofeng_dark.jpg) |
+
+---
+
+## 🚀 一键部署（One-Click Installation）
+
+支持 **Windows / macOS / Linux**，零第三方依赖（仅需 Python 3.8+ 标准库），安装前会自动备份你现有的 Alma 配置，且**不会覆盖你当前正在用的主题**。
+
+### 方式 A · 一行命令直接部署（无需手动配置，自动备份原设置）
+
+**Windows PowerShell：**
+```powershell
+irm https://raw.githubusercontent.com/benweilu316/atelier-theme-studio/main/install.ps1 | iex
+```
+
+**macOS / Linux：**
+```bash
+curl -fsSL https://raw.githubusercontent.com/benweilu316/atelier-theme-studio/main/install.sh | bash
+```
+
+### 方式 B · 克隆后本地部署（推荐）
+
+```bash
+git clone https://github.com/benweilu316/atelier-theme-studio.git
+cd atelier-theme-studio
+python install.py --open-studio
+```
+
+> 可选参数：`python install.py --dry-run`（仅预览不改动）、`python install.py --no-custom`（仅装插件主题）、`python install.py --uninstall`（一键干净卸载）。
+
+安装完成后，打开 `studio/index.html` 即可在浏览器里 **实时预览 75% 纱幕实屏效果、把玩底部 Liquid Glass 实时折射悬浮底栏、一键 0 秒热试戴到正在运行的 Alma 窗口**，并可自由切换「💎 Longhorn 立体水晶控件」与「🪟 极简无边框磨砂」。
+
+---
+
+## 🔬 工程亮点（Engineering Highlights）
+
+1. **针对 Alma 底层 `75%` 纱幕公式的物理反补偿校准**
+   - Alma 原生背景绘制采用 `屏幕实见 = 0.25 × 背景图 + 0.75 × 主题 background 色`。本仓库 28 张 1920×1080 画境图均经过逐像素纱幕模拟器校验，既保证穿透遮罩后笔触、剑气、棱镜色散清晰生动，又确保中央读写区最差 P05 对比度稳在 **10.1:1–18.9:1**（远超 WCAG AAA 7:1）。
+2. **8 位 `#RRGGBBAA` 半透明玻璃浮层 + 物理隐形交界线**
+   - 利用 Alma 原生 `tcColor` 对 8 位 Alpha Hex 的支持，为 6 套液态玻璃主题打造半透明奶玻璃/暗晶卡片与侧栏，彻底告别呆板纯色块；
+   - 精准修复 Alma `base30.grey` 映射到 `--sidebar-border` 导致的侧栏刺眼白线问题，所有 28 套插件与自定义主题均采用无痕融边，三栏衔接自然顺滑。
+3. **双守卫插件 (`alma-plugin/main.js`)**
+   - 自动防止明暗极性切换时的插件主题残留串色；
+   - 自动同步主聊天区与右侧集成终端字体字号（稳态 0 写入）。
+
+---
+
+## 🎨 完整 28 套主题目录（Theme Catalog）
+
+### 💎 液态玻璃 & 水晶果冻（6 套）
+| ID | 名称 | 明暗 | 画风标签 | 正文 / 实屏 P05 对比度 |
+| :--- | :--- | :---: | :--- | :---: |
+| `lg12_prism_frost` | **💎 棱镜液态玻璃 · 晨露色散** | ☀️ Light | Liquid Glass · 棱镜色散 | 16.52:1 / 13.94:1 |
+| `lg12_peach_jelly` | **🍑 水晶蜜桃果冻 · 凝脂透光** | ☀️ Light | 水晶果冻 · 凝脂蜜桃 | 16.76:1 / 13.78:1 |
+| `lg12_jade_waterdrop` | **🧊 冰种翡翠露 · 东方液态玉** | ☀️ Light | 东方液态玉 · 冰种翠露 | 16.43:1 / 14.24:1 |
+| `lg12_obsidian_prism` | **🌌 黑曜棱镜 · 暗夜液态玻璃** | 🌙 Dark | 暗夜液态玻璃 · 棱镜极光 | 18.73:1 / 14.02:1 |
+| `lg12_aurora_jelly` | **🫧 极光琉璃果冻 · 靛青流光** | 🌙 Dark | 暗夜水晶果冻 · 极光琉璃 | 18.32:1 / 13.95:1 |
+| `lg12_amber_crystal` | **🥃 琥珀晶珀 · 鎏金液态琉璃** | 🌙 Dark | 暖金琉璃 · 琥珀液态晶 | 19.14:1 / 12.49:1 |
+
+### ⚔️ 剑履山河 & 满幅史诗（8 套）
+| ID | 名称 | 明暗 | 画风标签 | 正文 / 实屏 P05 对比度 |
+| :--- | :--- | :---: | :--- | :---: |
+| `gf10_jianlv_gold` | **⚔️ 剑履山河 · 鎏金破墨** | 🌙 Dark | 牧神记特效 · 鎏金水墨 | 18.31:1 / 10.09:1 |
+| `gf10_jianlv_xuansha` | **⚔️ 剑履山河 · 素宣剑影** | ☀️ Light | 牧神记水墨 · 素宣剑气 | 16.27:1 / 11.43:1 |
+| `gf10_kaihuang_blood` | **🩸 一剑开皇 · 玄墨朱砂** | 🌙 Dark | 暗黑国风 · 朱砂裂空 | 18.53:1 / 10.98:1 |
+| `gf10_full_shanshui_ink` | **🏔️ 万里江山 · 满幅烟云水墨** | ☀️ Light | 满幅宋画 · 溪山行旅 | 16.38:1 / 10.25:1 |
+| `gf10_full_qinglv_epic` | **🦚 满屏千里江山 · 泼彩金碧** | 🌙 Dark | 满幅泼彩 · 金碧青绿 | 17.75:1 / 12.05:1 |
+| `gf10_full_wushan_scroll` | **🔥 雾山百妖 · 满幅狂草炽墨** | 🌙 Dark | 雾山五行 · 满幅狂草 | 18.77:1 / 12.27:1 |
+| `gf10_full_oil_starry_river` | **🎨 满幅油画 · 沧海星河** | 🌙 Dark | 满幅油画 · 沧海星河 | 18.04:1 / 10.68:1 |
+| `gf10_full_oil_clouds_sun` | **🎨 满幅油画 · 莫奈霞光云海** | ☀️ Light | 满幅油画 · 莫奈霞光 | 16.22:1 / 13.62:1 |
+
+### 🏔️ 东方雅境 & 多维画风（14 套）
+| ID | 名称 | 明暗 | 画风标签 | 正文 / 实屏 P05 对比度 |
+| :--- | :--- | :---: | :--- | :---: |
+| `gf9_ink_mist` | **🏔️ 烟雨江南 · 泼墨宣纸** | ☀️ Light | 水墨山水 · 生宣纤维 | 16.51:1 / 14.81:1 |
+| `gf9_bamboo_scroll` | **🎋 徽州墨竹 · 素绢竹影** | ☀️ Light | 文人墨竹 · 素绢织纹 | 16.23:1 / 12.85:1 |
+| `gf9_gold_xuan_paper` | **📜 撒金冷金笺 · 古法花草纸** | ☀️ Light | 纸质感 · 撒金冷金笺 | 16.52:1 / 15.67:1 |
+| `gf9_midnight_ink` | **🌑 松烟夜墨 · 银毫孤峰** | 🌙 Dark | 暗夜水墨 · 银毫孤峰 | 18.16:1 / 15.37:1 |
+| `gf9_ru_celadon` | **🏺 汝窑天青 · 雨过开片** | ☀️ Light | 天青釉光 · 冰裂开片 | 15.79:1 / 14.56:1 |
+| `gf9_blue_porcelain` | **🫖 青花瓷韵 · 永宣缠枝** | ☀️ Light | 甜白瓷釉 · 青花缠枝 | 16.56:1 / 15.95:1 |
+| `gf9_dunhuang_fresco` | **🏜️ 敦煌飞天 · 泥金岩彩** | ☀️ Light | 莫高岩彩 · 藻井飞天 | 16.46:1 / 16.46:1 |
+| `gf9_green_landscape` | **⛰️ 千里江山 · 石青石绿** | 🌙 Dark | 青绿夜绢 · 泥金勾山 | 17.44:1 / 13.84:1 |
+| `gf9_wushan_flame` | **🔥 雾山五行 · 泼墨炽焰** | 🌙 Dark | 雾山五行 · 泼墨炽焰 | 18.82:1 / 16.88:1 |
+| `gf9_wushan_frost` | **🌊 雾山行水 · 沧溟墨浪** | 🌙 Dark | 雾山行水 · 沧溟墨浪 | 18.24:1 / 15.11:1 |
+| `gf9_palace_guochao` | **🦚 宫阙螺钿 · 朱墙国潮** | 🌙 Dark | 黑漆螺钿 · 故宫绛阙 | 18.82:1 / 18.89:1 |
+| `gf9_oil_lotus_mist` | **🎨 厚涂油画 · 晨雾荷塘** | ☀️ Light | 油画刮刀 · 晨雾荷塘 | 16.12:1 / 13.19:1 |
+| `gf9_oil_night_pine` | **🎨 暗夜油画 · 星涌松崖** | 🌙 Dark | 暗夜油画 · 星涌松崖 | 17.89:1 / 16.36:1 |
+| `gf9_oil_crimson_gold` | **🎨 典藏油画 · 暮色丹霞金箔** | 🌙 Dark | 典藏油画 · 丹霞金箔 | 18.44:1 / 16.86:1 |
+
+---
+
+## 🙏 Credits & 液态玻璃光学参考
+
+本项目的液态玻璃光学参数（棱镜色散、Fresnel 边缘高光、奶玻璃透度）与交互式工坊底部悬浮液态玻璃底栏灵感源自以下优秀开源项目：
+
+- [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Apache-2.0) — Liquid Glass Backdrop 光学体系与阻尼弹性交互
+- [styropyr0/PrismalAGSL](https://github.com/styropyr0/PrismalAGSL) (MIT) — AGSL/SkSL 折射透镜、色散棱镜边与三档降级架构
+- [wzhdgithub/LiquidGlassBar](https://github.com/wzhdgithub/LiquidGlassBar) (GPL-3.0) — 6 层渲染管线文档与顶层手势交互实践参考（注：本项目全部代码与视觉资产均为独立原创 Web/Alma 实现，未复制任何 GPL 代码，以 MIT 协议开源）
+
+---
+
+<!-- LEGACY_OKLCH_STUDIO_SECTION -->
+## 🎨 OKLCH 调色工坊与 VS Code 双端同步（原有功能完整保留）
 
 ## 核心特性
 
